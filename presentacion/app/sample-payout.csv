@@ -1,0 +1,10 @@
+name,email,amount,concept,project,currency
+ASHA,asha@example.com,1200.00,Topline vocals,,USD
+Bruno Vidal,bruno@example.com,850.50,Beat + stems,,USD
+PHERB,pherb@example.com,650.00,Mix & master,,
+Marta Delgado,marta.delgado@example.com,400.00,Strings arrangement,,EUR
+Leo Ferrer,leo.ferrer@example.com,275.00,Session bass,,
+Kenji Mori,kenji@example.com,12.345,Drum overdubs,,
+Rafa Molina,rafa@example.com,300.00,Trumpet session,p-showcase,
+Bad Row,not-an-email,150.00,Missing email,,
+ASHA,asha@example.com,300.00,Ad libs,,USD

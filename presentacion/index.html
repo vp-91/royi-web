@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Royi · El banco de la industria creativa</title>
+<style>
+@font-face{font-family:Geist;src:url(a/f/geist.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Press Start 2P';src:url(a/f/ps2p.woff2) format('woff2');font-display:swap}
+:root{
+  --ink:#17111F;--ink2:#1B1424;--ink3:#2A2233;--cream:#F5EFE6;--paper:#FFFDF8;--bone:#F6F1EA;
+  --or:#FF8046;--or2:#C4551F;--lil:#C9A9E6;--vio:#6A3F8E;--gold:#FFCF70;--mint:#6FCF97;
+  --mute:#655A6E;--mute2:#B3A9BC;
+  --grad:linear-gradient(100deg,#FF8046 0%,#E36F6C 45%,#B565A0 75%,#915BB1 100%);
+  --ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.16,1,.3,1);
+  --px:'Press Start 2P',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0E0A13;overflow:hidden}
+body{font-family:Geist,'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased;touch-action:pan-y}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+
+/* ---------- stage ---------- */
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center;flex:none;overflow:hidden;background:var(--ink);border-radius:2px}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;clip-path:inset(0 0 0 100%)}
+.slide.on{visibility:visible;clip-path:inset(0 0 0 0%);z-index:2}
+.slide.in{visibility:visible;z-index:3;animation:wipeIn .9s var(--ease) both}
+.slide.in.back{animation-name:wipeInBack}
+.slide.out{visibility:visible;clip-path:none;z-index:1;animation:fadeOut .9s var(--ease) both}
+@keyframes wipeIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0%)}}
+@keyframes wipeInBack{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0% 0 0)}}
+@keyframes fadeOut{from{transform:none;filter:brightness(1)}to{transform:scale(.94);filter:brightness(.45)}}
+.dark{background:var(--ink);color:var(--cream)}
+.light{background:var(--cream);color:var(--ink2)}
+.grad{background:var(--grad);color:#fff}
+
+/* chrome per slide */
+.top{position:absolute;left:72px;right:72px;top:52px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:500;z-index:5}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.03em}
+.top .brand img{width:18px;height:auto}
+.top .num{font-family:var(--px);font-size:13px;color:var(--or)}
+.light .top .num{color:var(--or2)}
+.grad .top .num{color:#fff}
+.rule{position:absolute;left:72px;right:72px;top:92px;height:1px;background:currentColor;opacity:.16;transform-origin:left;transform:scaleX(0);transition:transform 1.1s var(--out) .25s}
+.on .rule,.in .rule{transform:scaleX(1)}
+
+/* type */
+.k{font-family:var(--px);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--or);line-height:1.6}
+.light .k{color:var(--or2)}
+.grad .k{color:#fff}
+h1,h2{font-weight:700;letter-spacing:-.045em;line-height:.95}
+h1{font-size:132px}
+h2{font-size:84px}
+h3{font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+p.lead{font-size:26px;line-height:1.4;letter-spacing:-.012em;font-weight:400;max-width:620px;color:inherit;opacity:.78}
+p.body{font-size:19px;line-height:1.5;opacity:.72}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.light em,.dark em{font-style:normal}
+.dark em{color:var(--lil)}
+.light em{color:var(--or2)}
+
+/* reveal system */
+.r{opacity:0;transform:translateY(26px);transition:opacity .8s var(--out),transform .9s var(--out);transition-delay:calc(var(--d,0) * 1s + .35s)}
+.on .r,.in .r{opacity:1;transform:none}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--out);transition-delay:calc(var(--d,0) * 1s + .3s)}
+.on .ln>span,.in .ln>span{transform:none}
+/* step-gated */
+.st{opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .7s var(--out),transform .8s var(--out)}
+.s1 .st1,.s2 .st1,.s2 .st2,.s3 .st1,.s3 .st2,.s3 .st3{opacity:1;transform:none;pointer-events:auto}
+
+/* ui bits */
+.pill{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:18px;letter-spacing:-.01em;transition:transform .2s,background .2s,color .2s}
+.pill:active{transform:scale(.97)}
+.pill.ink{background:var(--ink2);color:var(--cream)}
+.pill.cr{background:var(--cream);color:var(--ink2)}
+.pill.ghost{box-shadow:inset 0 0 0 1.5px currentColor}
+.seg{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(127,110,140,.14)}
+.seg button{height:42px;padding:0 18px;border-radius:999px;font-size:16px;font-weight:600;opacity:.62;transition:all .25s}
+.seg button.on{opacity:1;background:var(--ink2);color:var(--cream)}
+.dark .seg button.on{background:var(--cream);color:var(--ink2)}
+.card{border-radius:28px;background:var(--paper);color:var(--ink2);box-shadow:0 0 0 1px rgba(27,20,36,.08),0 30px 60px -40px rgba(27,20,36,.5)}
+.dark .card.d{background:#211A2B;color:var(--cream);box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+
+/* sprite */
+.spr{image-rendering:pixelated;background-repeat:no-repeat}
+.pix{image-rendering:pixelated}
+
+/* phone & browser frames */
+.phone{position:absolute;width:356px;height:742px;border-radius:58px;background:#0B080F;padding:11px;box-shadow:0 0 0 2px #2B2433,0 60px 90px -40px rgba(0,0,0,.6),inset 0 0 0 1px #3A3244}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:47px;overflow:hidden;clip-path:inset(0 round 47px);background:var(--cream)}
+.phone .scr img{position:absolute;left:0;right:0;top:42px;width:100%;height:auto;opacity:0;transition:opacity .45s ease,transform .7s var(--out);transform:scale(1.03)}
+.phone .scr img.on{opacity:1;transform:none}
+.phone .isl{position:absolute;left:50%;top:22px;width:104px;height:30px;margin-left:-52px;border-radius:20px;background:#0B080F;z-index:2}
+.browser{position:absolute;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 60px 100px -50px rgba(0,0,0,.8)}
+.browser .bar{height:38px;background:#ECE5DA;display:flex;align-items:center;gap:8px;padding:0 16px}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#D5CBBE}
+.browser .bar span{margin-left:16px;flex:1;max-width:360px;height:22px;border-radius:7px;background:#F7F2EA;font-size:12px;color:#7B6F86;display:flex;align-items:center;padding-left:12px}
+.browser .vp{position:relative;overflow:hidden;background:var(--cream)}
+.browser .vp img{position:absolute;inset:0;width:100%;height:auto;opacity:0;transition:opacity .45s ease}
+.browser .vp img.on{opacity:1}
+
+/* global chrome */
+#ui{position:fixed;left:18px;bottom:16px;display:flex;gap:8px;z-index:50}
+#ui button,#nav button{height:40px;min-width:40px;padding:0 12px;border-radius:999px;background:rgba(20,15,26,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F5EFE6;font-size:13px;font-weight:700;letter-spacing:.04em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .2s,opacity .4s}
+#ui button:hover,#nav button:hover{background:rgba(40,30,52,.85)}
+#ui svg,#nav svg{width:16px;height:16px}
+#nav{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:50}
+#prog{position:fixed;left:0;bottom:0;height:3px;background:var(--grad);z-index:50;transition:width .7s var(--ease)}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;font-weight:500;color:rgba(245,239,230,.7);background:rgba(20,15,26,.6);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;z-index:50;transition:opacity .6s;pointer-events:none}
+#hint.hide{opacity:0}
+body.idle #ui button,body.idle #nav button{opacity:.0}
+#index{position:fixed;inset:0;z-index:60;background:rgba(14,10,19,.94);backdrop-filter:blur(14px);display:none;overflow:auto;padding:80px 6vw}
+#index.open{display:block}
+#index h4{font-family:var(--px);font-size:12px;color:var(--or);margin-bottom:28px;font-weight:400}
+#index ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+#index li button{width:100%;text-align:left;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;gap:14px;align-items:baseline;font-size:17px;font-weight:600;letter-spacing:-.01em;transition:background .2s}
+#index li button:hover,#index li button.cur{background:rgba(255,128,70,.14)}
+#index li b{font-family:var(--px);font-size:10px;color:var(--or);font-weight:400}
+#index .x{position:fixed;right:22px;top:18px}
+
+/* confetti */
+.cf{position:absolute;width:12px;height:12px;pointer-events:none;z-index:20;animation:cf var(--t,1.6s) cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),var(--y)) rotate(var(--rz));opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .slide.in,.slide.out{animation-duration:.01s}
+  .r,.ln>span,.st{transition-duration:.01s!important;transition-delay:0s!important}
+}
+
+/* ============ system ============ */
+:root{--px:Geist,'Helvetica Neue',Arial,sans-serif}
+.top{top:46px}
+.top .brand{font-size:26px;gap:12px;letter-spacing:-.04em}
+.top .brand img{width:24px}
+.top .num{font-family:Geist,sans-serif;font-size:16px;font-weight:600;letter-spacing:.06em}
+.rule{top:98px}
+.k{font-family:Geist,sans-serif;font-size:15px;font-weight:700;letter-spacing:.14em;line-height:1.4}
+h2{font-size:84px;line-height:1;letter-spacing:-.045em}
+.sub{font-size:25px;line-height:1.4;letter-spacing:-.012em;opacity:.74;max-width:900px}
+.lbl{font-family:Geist,sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.light .lbl{color:var(--or2)}
+.hd{position:absolute;left:72px;top:150px;right:72px}
+.hd h2{margin-top:18px}
+.hd .sub{margin-top:22px}
+.left{position:absolute;left:72px;top:150px}
+.left h2{margin:18px 0 22px}
+.glow{position:absolute;right:-260px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,128,70,.30),rgba(145,91,177,.18) 55%,transparent);filter:blur(10px);animation:breathe 9s ease-in-out infinite;pointer-events:none}
+.glow.b{right:auto;left:-380px;top:auto;bottom:-520px;background:radial-gradient(closest-side,rgba(145,91,177,.28),rgba(255,128,70,.12) 55%,transparent)}
+.blob{position:absolute;right:-300px;top:-340px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,128,70,.16),rgba(201,169,230,.16) 55%,transparent);pointer-events:none}
+@keyframes breathe{50%{transform:translate(-40px,30px) scale(1.06)}}
+.pts{display:flex;flex-direction:column}
+.pts>div{padding:18px 0;border-top:1px solid rgba(27,20,36,.12)}
+.dark .pts>div{border-color:rgba(245,239,230,.14)}
+.pts b{display:block;font-size:25px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin-bottom:5px}
+.pts span{display:block;font-size:19px;line-height:1.42;opacity:.7}
+.pill{height:56px;padding:0 26px;font-size:19px}
+.seg button{height:46px;font-size:17px}
+
+/* 01 cover */
+#s-cover .copy{position:absolute;left:72px;top:170px;width:1060px}
+#s-cover h1{font-size:146px;margin:26px 0 36px}
+html[lang=en] #s-cover h1{font-size:128px}
+#s-cover p.lead{max-width:760px;font-size:28px}
+#s-cover .mk{position:absolute;right:120px;top:150px;width:330px;height:390px}
+#s-cover .mk svg{width:100%;height:100%;overflow:visible}
+#s-cover .meta{position:absolute;left:72px;bottom:64px;display:flex;gap:44px;font-size:17px;font-weight:500;opacity:.6}
+.mkbar{transform-box:fill-box;transform-origin:50% 50%}
+.play .mkbar{animation:eq 1.6s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(1)}30%{transform:scaleY(.72)}60%{transform:scaleY(1.08)}}
+.mkline{fill:none;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
+.draw .mkline{animation:dash 1.4s var(--out) forwards;animation-delay:calc(var(--i)*.12s + .4s)}
+@keyframes dash{to{stroke-dashoffset:0}}
+.mkfill{opacity:0;transition:opacity .9s ease}
+.fill .mkfill{opacity:1}
+#s-cover .fill .mkline{opacity:0;transition:opacity .8s}
+
+/* 02 summary */
+#sumRows{position:absolute;left:72px;right:72px;top:318px;display:flex;flex-direction:column}
+#sumRows .row{display:grid;grid-template-columns:270px 1fr;gap:40px;align-items:center;height:100px;border-top:1px solid rgba(27,20,36,.13)}
+#sumRows .row:last-child{border-bottom:1px solid rgba(27,20,36,.13)}
+#sumRows .row b{font-size:31px;font-weight:600;letter-spacing:-.028em;line-height:1.2}
+
+/* 03 market */
+#mktCards{position:absolute;left:72px;right:72px;top:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#mktCards>div{border-radius:30px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:32px 34px;height:290px;display:flex;flex-direction:column}
+#mktCards .n{white-space:nowrap;font-size:80px;font-weight:700;letter-spacing:-.055em;line-height:1;margin:auto 0 18px;font-variant-numeric:tabular-nums}
+#mktCards p{font-size:21px;line-height:1.4;opacity:.75}
+#s-mkt .band{position:absolute;left:72px;right:72px;bottom:78px;font-size:27px;line-height:1.35;letter-spacing:-.015em}
+#s-mkt .band em{color:var(--lil);font-style:normal}
+
+/* 04 maze */
+#s-maze h2{font-size:72px}
+#maze{position:absolute;left:72px;right:72px;top:336px;height:370px}
+#maze svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#maze .mc{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:6px}
+#maze .mc .lbl{position:absolute;top:-34px;left:0;white-space:nowrap;font-size:14px}
+#maze .mc{gap:10px}
+#maze .ch{height:44px;padding:0 18px;border-radius:12px;display:flex;align-items:center;font-size:18px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.1);position:relative;z-index:2;transition:background .3s,color .3s}
+#maze .ch.song{height:130px;width:190px;flex-direction:column;align-items:flex-start;justify-content:center;background:var(--ink2);color:var(--cream);border-radius:20px;font-size:21px;padding:0 18px}
+#maze .ch.song small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--or);margin-bottom:8px}
+#maze .ch.ppl{background:#FFE7D6}
+#maze path{fill:none;stroke:rgba(27,20,36,.14);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke .3s,stroke-width .3s}
+#maze.draw path{animation:dash 1.1s var(--out) forwards;animation-delay:calc(var(--c)*.28s + .5s)}
+#maze.done path{animation:none;stroke-dashoffset:0}
+#maze path.hot{stroke:var(--or);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:dash .38s ease-out forwards!important;animation-delay:calc(var(--h)*.3s)!important}
+#mazeFacts{position:absolute;left:72px;right:72px;bottom:62px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#mazeFacts>div{border-top:2px solid var(--ink2);padding-top:14px}
+#mazeFacts b{display:block;font-size:40px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-bottom:8px}
+#mazeFacts span{font-size:18px;line-height:1.35;color:var(--mute)}
+
+/* 05 last mile */
+#s-mile .left{width:620px}
+#s-mile h2{font-size:76px}
+#s-mile .pains{margin-top:34px;display:flex;flex-direction:column;gap:0}
+#s-mile .pains>div{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:20px 0;border-top:1px solid rgba(27,20,36,.13);font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+#s-mile .pains i{width:12px;height:12px;border-radius:50%;background:var(--or);margin-top:9px}
+#s-mile .tg{position:absolute;left:740px;top:140px;z-index:4}
+#song{position:absolute;left:720px;top:130px;width:830px;height:670px}
+#song svg.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#song .srcc{position:absolute;left:20px;top:270px;width:200px;padding:20px;border-radius:24px;background:var(--ink2);color:var(--cream);z-index:3}
+#song .srcc small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--or);display:block;margin-bottom:10px}
+#song .srcc b{font-size:24px;letter-spacing:-.03em}
+#song .srcc span{display:block;font-size:15px;opacity:.65;margin-top:4px}
+.who{position:absolute;width:250px;height:62px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--paper);color:var(--ink2);display:flex;align-items:center;gap:12px;box-shadow:0 0 0 1px rgba(27,20,36,.08),0 20px 30px -24px rgba(27,20,36,.5);transition:transform 1s var(--out),top 1s var(--out),left 1s var(--out);z-index:2}
+.who img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.who b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.who span{display:block;font-size:14px;color:var(--mute)}
+.who .pct{margin-left:auto;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .5s}
+.who .ok{position:absolute;right:-8px;top:-8px;width:26px;height:26px;border-radius:50%;background:var(--mint);color:#0d3b22;display:grid;place-items:center;font-size:14px;font-weight:800;transform:scale(0);transition:transform .4s var(--out)}
+#song.order .who .pct{opacity:1}
+#song.paid .who .ok{transform:scale(1)}
+.chaos .who{animation:jit 2.6s ease-in-out infinite}
+.chaos .who:nth-child(odd){animation-duration:3.1s;animation-direction:reverse}
+@keyframes jit{25%{transform:translate(4px,-3px) rotate(-1deg)}75%{transform:translate(-3px,4px) rotate(1deg)}}
+.tag{position:absolute;font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;background:#FFE7D6;color:var(--or2);transform:rotate(var(--r,0deg));transition:opacity .4s;white-space:nowrap;z-index:3}
+.order .tag{opacity:0}
+#song .split{position:absolute;left:250px;right:20px;bottom:0;height:16px;border-radius:99px;overflow:hidden;display:flex;opacity:0;transition:opacity .6s}
+#song.order .split{opacity:1}
+#song .split i{height:100%;transform-origin:left;transform:scaleX(0);transition:transform .8s var(--out)}
+#song.order .split i{transform:scaleX(1)}
+#song .splitlbl{position:absolute;left:250px;bottom:26px;font-size:16px;font-weight:600;opacity:0;transition:opacity .6s .3s;color:var(--mute)}
+#song.order .splitlbl{opacity:1}
+
+/* 06 the hit */
+#s-hit .hd{right:520px}
+#s-hit h2{font-size:84px}
+#hitStats{position:absolute;right:72px;top:170px;width:380px;display:flex;flex-direction:column;gap:16px}
+#hitStats>div{border-radius:26px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:22px 26px}
+#hitStats b{display:block;white-space:nowrap;font-size:54px;font-weight:700;letter-spacing:-.05em;line-height:1}
+#hitStats span{display:block;font-size:18px;opacity:.7;margin-top:6px}
+#lessons{position:absolute;left:72px;right:72px;top:500px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.lesson{border-top:2px solid var(--or);padding-top:18px}
+.lesson b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px}
+.lesson span{display:block;font-size:19px;line-height:1.42;opacity:.7}
+#s-hit .concl{position:absolute;left:72px;right:72px;bottom:64px;font-size:34px;font-weight:700;letter-spacing:-.035em}.concl{line-height:1.3}.concl .gt{display:inline-block;padding-bottom:.1em}
+
+/* 07 solution */
+#s-sol .left{width:600px}
+#s-sol h2{font-size:64px}
+#s-sol .pts{margin-top:30px}
+#s-sol .phone{left:730px;top:112px}
+#s-sol .right{position:absolute;left:1160px;top:150px;width:368px}
+#s-sol .tabs{display:flex;flex-direction:column;gap:9px}
+#s-sol .tabs button{height:56px;padding:0 22px;border-radius:16px;font-weight:600;font-size:20px;text-align:left;box-shadow:inset 0 0 0 1.5px rgba(27,20,36,.12);transition:all .25s;display:flex;align-items:center;justify-content:space-between}
+#s-sol .tabs button:after{content:"→";opacity:0;transition:opacity .25s}
+#s-sol .tabs button.on{background:var(--ink2);color:var(--cream);box-shadow:none}
+#s-sol .tabs button.on:after{opacity:1}
+#s-sol .cap{margin-top:24px;font-size:20px;line-height:1.45;color:var(--mute);min-height:90px}
+#s-sol .cap b{color:var(--ink2);font-weight:600}
+#s-sol .thm{margin-top:12px}
+
+/* 08 business */
+#s-biz .left{width:480px}
+#s-biz h2{font-size:64px}
+#s-biz .pts{margin-top:28px}
+#s-biz .browser{left:600px;top:206px;width:928px}
+#s-biz .browser .vp{height:580px}
+#s-biz .tabs{position:absolute;left:600px;top:140px;display:flex;gap:6px}
+#s-biz .tabs button{height:46px;padding:0 20px;border-radius:999px;font-size:17px;font-weight:600;opacity:.6;transition:all .25s}
+#s-biz .tabs button.on{opacity:1;background:var(--cream);color:var(--ink2)}
+
+/* 09 brand */
+#s-brand .left{width:620px}
+#s-brand h2{font-size:64px}
+#s-brand .pts{margin-top:26px}
+#s-brand .pts b{font-size:23px}
+#s-brand .pts span{font-size:18px}
+#board{position:absolute;left:740px;top:130px;width:788px;height:700px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+#board>div{border-radius:26px;overflow:hidden;position:relative}
+#board .cap{position:absolute;left:22px;bottom:18px;font-size:13px;font-weight:700;letter-spacing:.1em;opacity:.6}
+#build{background:#1E1727}
+#build svg{position:absolute;inset:30px 60px 56px;width:calc(100% - 120px);height:calc(100% - 86px);overflow:visible}
+#build .cap{color:#F5EFE6}
+#build .grid line{stroke:rgba(201,169,230,.16);stroke-width:.4;stroke-dasharray:1;stroke-dashoffset:1}
+#build.draw .grid line{animation:dash 1.2s var(--out) forwards;animation-delay:calc(var(--i)*.04s)}
+#kit{background:var(--paper);box-shadow:inset 0 0 0 1px rgba(27,20,36,.08);padding:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+#kit .sw{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;font-weight:600}
+#kit .sw small{font-family:ui-monospace,monospace;font-size:12px;opacity:.6;font-weight:400}
+#kit .ty{border-radius:16px;background:var(--cream);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+#kit .ty b{font-size:56px;letter-spacing:-.05em;line-height:.9}
+#kit .ty span{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--or2)}
+#serious{background:var(--ink2);display:flex;flex-direction:column;justify-content:center;padding:26px}
+#serious .bal{border-radius:22px;background:linear-gradient(160deg,#2A2036,#1B1424);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:20px 22px;color:var(--cream)}
+#serious .bal small{font-size:14px;opacity:.6}
+#serious .bal b{display:block;font-size:50px;letter-spacing:-.05em;margin:4px 0 10px}
+#serious .bal b i{font-style:normal;opacity:.45;font-size:.55em}
+#serious .bal .row{display:flex;gap:8px}
+#serious .bal .row span{height:36px;padding:0 14px;border-radius:999px;background:var(--cream);color:var(--ink2);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+#serious .bal .row span.g{background:rgba(255,255,255,.1);color:var(--cream)}
+#serious .bal .row img{width:16px;image-rendering:pixelated}
+#serious .cap{color:#F5EFE6}
+#closet2{background:linear-gradient(#FFFDF8 62%,#EFE7DB 62%);box-shadow:inset 0 0 0 1px rgba(27,20,36,.08)}
+#closet2 .row{position:absolute;left:10px;right:10px;bottom:52px;display:flex;justify-content:space-around;align-items:flex-end}
+#closet2 .row>div{text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
+#closet2 .t{position:absolute;left:22px;top:20px;right:22px;font-size:17px;font-weight:600;color:var(--ink2);line-height:1.35}
+#closet2 .bub{position:absolute;right:14px;bottom:166px;padding:10px 16px;border-radius:16px;background:var(--ink);color:var(--cream);font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 10px 24px rgba(27,20,36,.18);transform-origin:80% 100%;animation:bubIn .45s cubic-bezier(.3,1.5,.5,1) both}
+#closet2 .bub:after{content:'';position:absolute;right:46px;bottom:-7px;width:14px;height:14px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+#closet2 .bub.go{animation:bubOut .25s ease both}
+@keyframes bubIn{from{opacity:0;transform:translateY(8px) scale(.7)}}
+@keyframes bubOut{to{opacity:0;transform:translateY(-6px) scale(.9)}}
+
+
+/* 10 experience */
+#s-exp .left{width:660px}
+#s-exp h2{font-size:76px}
+#s-exp .pts{margin-top:30px}
+#expPhone{left:980px;top:96px}
+#expPhone .scr{background:#0B080F}
+#expPhone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(.8564)}
+#s-exp .again{position:absolute;left:1360px;top:790px}
+
+/* 11 rails */
+#s-rails .left{width:640px}
+#s-rails h2{font-size:64px}
+#s-rails .lic{margin-top:28px;border-radius:24px;padding:24px 26px;background:var(--ink2);color:var(--cream);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+#s-rails .lic b{font-size:40px;letter-spacing:-.04em}
+#s-rails .lic span{font-size:18px;line-height:1.4;opacity:.75}
+#lanes{position:absolute;left:790px;top:150px;width:738px;display:flex;flex-direction:column;gap:10px}
+.lane{display:grid;grid-template-columns:230px 1fr 130px;align-items:center;gap:18px;height:72px;padding:0 24px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.07)}
+.lane b{font-size:20px;font-weight:600;letter-spacing:-.015em}
+.lane b small{display:block;font-size:15px;font-weight:500;color:var(--mute)}
+.lane .tr{position:relative;height:6px;border-radius:9px;background:#EDE5D9;overflow:hidden}
+.lane .tr i{position:absolute;inset:0;background:var(--grad);transform-origin:left;transform:scaleX(0)}
+.go .lane .tr i{animation:run var(--t) var(--out) forwards;animation-delay:calc(var(--d)*1s + .6s)}
+@keyframes run{to{transform:scaleX(1)}}
+.lane .tm{text-align:right;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.lane.hero{background:var(--ink2);color:var(--cream)}
+.lane.hero .tr{background:rgba(255,255,255,.12)}
+.lane.hero b small{color:var(--mute2)}
+
+/* 12 connect */
+#s-conn .left{width:580px}
+#s-conn h2{font-size:60px}
+#s-conn .pts{margin-top:26px}
+#net{position:absolute;left:660px;top:120px;width:880px;height:700px}
+#net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#net .n{position:absolute;transform:translate(-50%,-50%);padding:13px 18px;border-radius:16px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.08),0 20px 34px -26px rgba(27,20,36,.55);font-size:17px;font-weight:600;white-space:nowrap}
+#net .n small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+#net .hub{position:absolute;left:530px;top:350px;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:var(--ink2);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,128,70,.08),0 0 0 28px rgba(145,91,177,.06)}
+#net .hub img{width:74px}
+#net .av{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--cream)}
+#net path{fill:none;stroke:rgba(27,20,36,.18);stroke-width:1.5}
+#net .coin{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,128,70,.18);pointer-events:none;opacity:0}
+#net .hold{position:absolute;left:330px;top:350px;transform:translate(-50%,-50%);width:156px;padding:14px 16px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.1),0 20px 34px -26px rgba(27,20,36,.55);font-size:17px;font-weight:700;text-align:center;z-index:2}
+#net .hold small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+#net .teamlbl{position:absolute;left:780px;top:4px;color:var(--mute)}
+
+/* 13 competition */
+#mtx{position:absolute;left:72px;width:1456px;top:392px;border-collapse:separate;border-spacing:0}
+#mtx th{font-weight:600;font-size:18px;opacity:.6;text-align:center;padding:0 0 16px;width:150px}
+#mtx .p{white-space:nowrap}
+#mtx th:first-child{text-align:left;width:auto}
+#mtx th.us{opacity:1;color:var(--or)}
+#mtx td{text-align:center;height:76px;border-top:1px solid rgba(245,239,230,.1)}
+#mtx td:first-child{text-align:left;font-size:24px;font-weight:500;letter-spacing:-.015em}
+#mtx td.us{background:rgba(255,128,70,.1)}
+#mtx tr:last-child td.us{border-radius:0 0 18px 18px}
+#mtx .y,#mtx .n,#mtx .p{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:11px;font-weight:700;font-size:17px;transform:scale(0);transition:transform .5s var(--out);transition-delay:calc(var(--d)*1s + .6s)}
+.on #mtx .y,.on #mtx .n,.on #mtx .p,.in #mtx .y,.in #mtx .n,.in #mtx .p{transform:scale(1)}
+#mtx .y{background:var(--or);color:var(--ink2)}
+#mtx .n{color:rgba(245,239,230,.3);font-size:24px}
+#mtx .p{font-size:15px;font-weight:600;color:rgba(245,239,230,.8);padding:0 12px;background:rgba(255,255,255,.08)}
+#s-cmp .pos{position:absolute;left:72px;right:72px;bottom:52px;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:baseline;padding-top:24px;border-top:1px solid rgba(245,239,230,.18)}
+#s-cmp .pos .lbl{font-size:15px}
+#s-cmp .pos p{font-size:32px;line-height:1.25;letter-spacing:-.025em;font-weight:600}
+#s-cmp .pos p em{font-style:normal;color:var(--lil)}
+
+/* 14 model */
+#rev{position:absolute;left:72px;right:72px;top:420px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#rev>div{border-radius:30px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:32px 34px;height:270px;display:flex;flex-direction:column}
+#rev>div.main{background:var(--grad);box-shadow:none;color:#fff}
+#rev .lbl{color:var(--gold)}
+#rev .main .lbl{color:#fff}
+#rev b{display:block;font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:auto 0 12px}
+#rev span{font-size:20px;line-height:1.42;opacity:.8}
+#s-model .key{position:absolute;left:72px;right:72px;bottom:70px;font-size:27px;line-height:1.35;letter-spacing:-.015em}
+#s-model .key em{color:var(--gold);font-style:normal}
+
+/* 15 plans */
+#plans{position:absolute;left:72px;right:72px;top:448px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.plan{border-radius:28px;padding:28px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.08);height:400px;display:flex;flex-direction:column;transition:transform .35s var(--out),box-shadow .35s}
+.plan:hover{transform:translateY(-8px);box-shadow:0 0 0 1px rgba(27,20,36,.1),0 40px 60px -40px rgba(27,20,36,.6)}
+.plan .nm{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.plan .pr{font-size:56px;font-weight:700;letter-spacing:-.05em;margin:12px 0 6px}
+.plan .pr small{font-size:19px;font-weight:500;letter-spacing:0;color:var(--mute)}
+.plan .for{font-size:18px;color:var(--mute);margin-bottom:20px;min-height:48px;line-height:1.35}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;font-size:18px;line-height:1.35}
+.plan li{padding-left:22px;position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.plan.pro{background:var(--ink2);color:var(--cream)}
+.plan.pro .for,.plan.pro .pr small{color:var(--mute2)}
+.plan .bd{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.1em;padding:6px 10px;border-radius:999px;background:var(--grad);color:#fff;margin-bottom:12px}
+
+/* 16 gtm */
+#s-gtm .left{width:640px}
+#s-gtm h2{font-size:58px}
+#s-gtm .ph{margin-top:24px;display:flex;flex-direction:column}
+#s-gtm .ph>div{padding:15px 0;border-top:1px solid rgba(27,20,36,.12)}
+#s-gtm .ph .lbl{display:block;margin-bottom:8px}
+#s-gtm .ph b{display:block;font-size:22px;font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+#s-gtm .ph span{font-size:17px;line-height:1.42;color:var(--mute)}
+#grow{position:absolute;left:780px;top:130px;width:748px;height:440px;border-radius:28px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.08);overflow:hidden}
+#grow canvas{width:100%;height:100%}
+#grow .lg{position:absolute;right:22px;bottom:16px;display:flex;gap:16px;font-size:14px;color:var(--mute)}
+#grow .lg i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:50%}
+#chan{position:absolute;left:780px;width:748px;top:590px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#chan>div{border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.08);padding:18px 22px}
+#chan b{display:block;font-size:28px;letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+#chan span{font-size:16px;line-height:1.4;color:var(--mute)}
+
+/* 17 moat */
+#s-moat .left{width:600px}
+#s-moat h2{font-size:84px}
+#moat{position:absolute;left:720px;top:180px;width:808px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#moat>div{border-radius:28px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);padding:30px;height:296px;display:flex;flex-direction:column}
+#moat .ic{width:52px;height:52px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:18px;font-weight:700;color:#fff;margin-bottom:28px}
+#moat h3{font-size:29px;font-weight:700;letter-spacing:-.03em;margin:0 0 10px}
+#moat p{font-size:19px;line-height:1.45;opacity:.72}
+
+/* 18 horizon */
+#s-hz .left{width:760px;top:190px;z-index:3}
+#s-hz h2{font-size:76px}
+#s-hz .tr3{margin-top:34px;display:flex;flex-direction:column;gap:12px}
+#s-hz .tr3 div{display:flex;align-items:center;gap:14px;font-size:22px;font-weight:600;letter-spacing:-.015em}
+#s-hz .tr3 i{width:30px;height:30px;border-radius:50%;background:rgba(255,128,70,.16);display:grid;place-items:center;color:var(--or);font-style:normal;font-size:15px;font-weight:800}
+#rings{position:absolute;left:1180px;top:500px;width:0;height:0}
+#rings .rg{position:absolute;border-radius:50%;border:1.5px solid rgba(245,239,230,.22);transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform 1.2s var(--out),opacity .8s;transition-delay:calc(var(--d)*1s + .5s)}
+.on #rings .rg,.in #rings .rg{transform:translate(-50%,-50%);opacity:1}
+#rings .rg span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:9px 16px;border-radius:999px;background:var(--ink);box-shadow:inset 0 0 0 1px rgba(245,239,230,.22);font-size:17px;font-weight:600;white-space:nowrap}
+#rings .rg.c0{background:var(--grad);border:0}
+#rings .rg.c0 span{top:50%;background:none;box-shadow:none;font-size:24px;color:#fff}
+
+/* 19 roadmap */
+#road{position:absolute;left:72px;right:72px;top:310px;height:520px}
+#road .line{position:absolute;left:0;right:0;top:34px;height:2px;background:rgba(27,20,36,.12)}
+#road .line i{position:absolute;left:0;top:0;height:100%;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 2.2s var(--out) .6s}
+.on #road .line i,.in #road .line i{transform:scaleX(1)}
+#road .steps{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+#road .st5{position:relative;padding-top:78px}
+#road .st5 .cd{border-radius:26px;padding:26px;height:400px;box-shadow:inset 0 0 0 1px rgba(27,20,36,.1);background:rgba(255,253,248,.6)}
+#road .st5.now .cd{background:var(--ink2);color:var(--cream);box-shadow:none}
+#road .st5.now .cd p{color:var(--mute2)}
+#road .st5.now .cd .n{color:var(--or)}
+#road .dot{position:absolute;left:0;top:22px;width:26px;height:26px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 2px rgba(27,20,36,.25)}
+#road .st5.now .dot{background:var(--or);box-shadow:0 0 0 8px rgba(255,128,70,.18)}
+#road .st5.now .dot:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--or);animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.8);opacity:1}to{transform:scale(1.9);opacity:0}}
+#road .here{position:absolute;left:44px;top:-2px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--or2)}
+#road .n{font-size:15px;font-weight:700;color:var(--mute);letter-spacing:.06em}
+#road h3{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin:12px 0 14px}
+#road p{font-size:18px;line-height:1.45;color:var(--mute)}
+.phone .scr.dk{background:#17111F}
+
+/* 20 close */
+#s-end{background:radial-gradient(1000px 700px at 50% 110%,rgba(255,128,70,.35),transparent 70%),var(--ink)}
+#s-end .copy{position:absolute;left:0;right:0;top:120px;text-align:center}
+#s-end h1{font-size:120px;margin:26px auto 30px;width:1460px}
+#s-end p.lead{margin:0 auto;max-width:860px;font-size:28px}
+#s-end .chk{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:14px}
+#s-end .chk span{height:52px;padding:0 22px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:600}
+#s-end .chk span:before{content:"✓";color:var(--mint);font-weight:800}
+#s-end .royi{position:absolute;left:calc(50% - 100px);bottom:22px}
+#road .here{text-transform:uppercase}
+
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+<!-- 01 COVER -->
+<section class="slide dark" id="s-cover" data-norule="1">
+  <div class="glow"></div>
+  <div class="mk"><svg viewBox="0 0 147 171" aria-hidden="true"><defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="140" y1="150" x2="0" y2="30"><stop offset="0" stop-color="#915BB1"/><stop offset=".5" stop-color="#CC6D7B"/><stop offset="1" stop-color="#FF8046"/></linearGradient></defs><g id="mkg"></g></svg></div>
+  <div class="copy">
+    <div class="k r" style="--d:.1" data-t="cov_k"></div>
+    <h1><span class="ln"><span data-t="cov_h1a"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="cov_h1b"></span></span></h1>
+    <p class="lead r" style="--d:.5" data-t="cov_p"></p>
+  </div>
+</section>
+
+<!-- 02 SUMMARY -->
+<section class="slide light" id="s-sum">
+  <div class="blob"></div>
+  <div class="hd"><div class="k r" data-t="sum_k"></div><h2><span class="ln"><span data-t="sum_h"></span></span></h2></div>
+  <div id="sumRows"></div>
+</section>
+
+<!-- 03 MARKET -->
+<section class="slide dark" id="s-mkt">
+  <div class="glow"></div>
+  <div class="hd"><div class="k r" data-t="mkt_k"></div><h2><span class="ln"><span data-t="mkt_h1"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="mkt_h2"></span></span></h2></div>
+  <div id="mktCards">
+    <div class="r" style="--d:.35"><span class="lbl" data-t="mkt_1l"></span><div class="n" data-t="mkt_1n"></div><p data-t="mkt_1"></p></div>
+    <div class="r" style="--d:.5"><span class="lbl" data-t="mkt_2l"></span><div class="n" data-t="mkt_2n"></div><p data-t="mkt_2"></p></div>
+    <div class="r" style="--d:.65"><span class="lbl" data-t="mkt_3l"></span><div class="n" data-t="mkt_3n"></div><p data-t="mkt_3"></p></div>
+  </div>
+  <p class="band r" style="--d:.9" data-t="mkt_band"></p>
+</section>
+
+<!-- 04 MAZE -->
+<section class="slide light" id="s-maze">
+  <div class="hd"><div class="k r" data-t="mz_k"></div><h2><span class="ln"><span data-t="mz_h"></span></span></h2></div>
+  <div id="maze" class="r" style="--d:.2"><svg></svg></div>
+  <div id="mazeFacts">
+    <div class="r" style="--d:1.2"><b data-t="mz_f1b"></b><span data-t="mz_f1"></span></div>
+    <div class="r" style="--d:1.3"><b data-t="mz_f2b"></b><span data-t="mz_f2"></span></div>
+    <div class="r" style="--d:1.4"><b data-t="mz_f3b"></b><span data-t="mz_f3"></span></div>
+    <div class="r" style="--d:1.5"><b data-t="mz_f4b"></b><span data-t="mz_f4"></span></div>
+  </div>
+</section>
+
+<!-- 05 LAST MILE -->
+<section class="slide light" id="s-mile">
+  <div class="left">
+    <div class="k r" data-t="ml_k"></div>
+    <h2><span class="ln"><span data-t="ml_h"></span></span></h2>
+    <p class="sub r" style="--d:.3" data-t="ml_p"></p>
+    <div class="pains">
+      <div class="r" style="--d:.45"><i></i><span data-t="ml_1"></span></div>
+      <div class="r" style="--d:.55"><i></i><span data-t="ml_2"></span></div>
+      <div class="r" style="--d:.65"><i></i><span data-t="ml_3"></span></div>
+    </div>
+  </div>
+  <div id="song" class="chaos r" style="--d:.2">
+    <svg class="wires" viewBox="0 0 830 670"></svg>
+    <div class="srcc"><small data-t="song_in"></small><b>“Madrugada”</b><span data-t="song_src"></span></div>
+  </div>
+  <div class="tg r" style="--d:.7"><button class="pill ink" id="orderBtn"><span data-t="song_btn"></span></button></div>
+</section>
+
+<!-- 06 THE HIT -->
+<section class="slide dark" id="s-hit">
+  <div class="glow"></div>
+  <div class="hd"><div class="k r" data-t="hit_k"></div><h2><span class="ln"><span data-t="hit_h"></span></span></h2><p class="sub r" style="--d:.3" data-t="hit_p"></p></div>
+  <div id="hitStats">
+    <div class="r" style="--d:.4"><b data-t="hit_s1"></b><span data-t="hit_s1l"></span></div>
+    <div class="r" style="--d:.5"><b data-t="hit_s2"></b><span data-t="hit_s2l"></span></div>
+  </div>
+  <div id="lessons"></div>
+  <p class="concl r" style="--d:1.2"><span class="gt" data-t="hit_concl"></span></p>
+</section>
+
+<!-- 07 SOLUTION -->
+<section class="slide light" id="s-sol">
+  <div class="blob"></div>
+  <div class="left">
+    <div class="k r" data-t="sol_k"></div>
+    <h2><span class="ln"><span data-t="sol_h"></span></span></h2>
+    <div class="pts">
+      <div class="r" style="--d:.35"><b data-t="sol_a"></b><span data-t="sol_ap"></span></div>
+      <div class="r" style="--d:.45"><b data-t="sol_b"></b><span data-t="sol_bp"></span></div>
+      <div class="r" style="--d:.55"><b data-t="sol_c"></b><span data-t="sol_cp"></span></div>
+    </div>
+  </div>
+  <div class="phone r" style="--d:.2"><div class="isl"></div><div class="scr" id="tourScr"></div></div>
+  <div class="right">
+    <div class="lbl r" style="--d:.4;margin-bottom:16px" data-t="sol_tour"></div>
+    <div class="tabs r" style="--d:.45" id="tourTabs"></div>
+    <p class="cap r" style="--d:.55" id="tourCap"></p>
+    <div class="thm r" style="--d:.6"><div class="seg" id="tourThm"><button class="on" data-v="light" data-t="tour_l"></button><button data-v="dark" data-t="tour_d"></button></div></div>
+  </div>
+</section>
+
+<!-- 08 BUSINESS -->
+<section class="slide dark" id="s-biz">
+  <div class="glow b"></div>
+  <div class="left">
+    <div class="k r" data-t="biz_k"></div>
+    <h2><span class="ln"><span data-t="biz_h"></span></span></h2>
+    <p class="sub r" style="--d:.25;font-size:22px" data-t="biz_p"></p>
+    <div class="pts">
+      <div class="r" style="--d:.35"><b data-t="biz_1"></b><span data-t="biz_1p"></span></div>
+      <div class="r" style="--d:.45"><b data-t="biz_2"></b><span data-t="biz_2p"></span></div>
+      <div class="r" style="--d:.55"><b data-t="biz_3"></b><span data-t="biz_3p"></span></div>
+    </div>
+  </div>
+  <div class="tabs r" style="--d:.35" id="bizTabs"></div>
+  <div class="browser r" style="--d:.2"><div class="bar"><i></i><i></i><i></i><span>app.royi.com/business</span></div><div class="vp" id="bizVp"></div></div>
+</section>
+
+<!-- 09 BRAND -->
+<section class="slide light" id="s-brand">
+  <div class="left">
+    <div class="k r" data-t="br_k"></div>
+    <h2><span class="ln"><span data-t="br_h"></span></span></h2>
+    <p class="sub r" style="--d:.3;font-size:22px" data-t="br_p"></p>
+    <div class="pts">
+      <div class="r" style="--d:.45"><b data-t="br_1"></b><span data-t="br_1p"></span></div>
+      <div class="r" style="--d:.55"><b data-t="br_3"></b><span data-t="br_3p"></span></div>
+      <div class="r" style="--d:.65"><b data-t="br_4"></b><span data-t="br_4p"></span></div>
+    </div>
+  </div>
+  <div id="board">
+    <div id="build" class="r" style="--d:.15"><svg viewBox="0 0 147 171" aria-hidden="true"><defs><linearGradient id="bg2" gradientUnits="userSpaceOnUse" x1="140" y1="150" x2="0" y2="30"><stop offset="0" stop-color="#915BB1"/><stop offset=".5" stop-color="#CC6D7B"/><stop offset="1" stop-color="#FF8046"/></linearGradient></defs><g class="grid"></g><g id="bmk"></g></svg><div class="cap" data-t="br_c1"></div></div>
+    <div id="kit" class="r" style="--d:.25">
+      <div class="sw" style="background:#1B1424;color:#F5EFE6"><span data-t="br_k1"></span><small>#1B1424</small></div>
+      <div class="sw" style="background:#F5EFE6;box-shadow:inset 0 0 0 1px rgba(27,20,36,.1)"><span data-t="br_k2"></span><small>#F5EFE6</small></div>
+      <div class="sw" style="background:var(--grad);color:#fff"><span>Royi</span><small>#FF8046 → #915BB1</small></div>
+      <div class="ty"><b>Aa</b><span>GEIST</span></div>
+    </div>
+    <div id="serious" class="r" style="--d:.35">
+      <div class="bal"><small data-t="br_bal"></small><b>$6,840<i>.00</i></b><div class="row"><span><img src="a/coin.svg" alt="">Send</span><span class="g">+ Add funds</span></div></div>
+      <div class="cap" data-t="br_c3"></div>
+    </div>
+    <div id="closet2" class="r" style="--d:.45">
+      <div class="t" data-t="br_cl"></div>
+      <div class="row">
+        <div><div class="spr" data-s="idle-0" data-n="62" data-k=".55"></div>0</div>
+        <div><div class="spr" data-s="idle-60" data-n="62" data-k=".55"></div>60</div>
+        <div><div class="spr" data-s="idle-150" data-n="62" data-k=".55"></div>150</div>
+      </div>
+      <div class="bub" id="royiBub"></div>
+      <div class="cap" data-t="br_c4"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 EXPERIENCE -->
+<section class="slide dark" id="s-exp">
+  <div class="glow"></div>
+  <div class="left">
+    <div class="k r" data-t="ex_k"></div>
+    <h2><span class="ln"><span data-t="ex_h1"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="ex_h2"></span></span></h2>
+    <p class="sub r" style="--d:.3" data-t="ex_p"></p>
+    <div class="pts">
+      <div class="r" style="--d:.45"><b data-t="ex_1"></b><span data-t="ex_1p"></span></div>
+      <div class="r" style="--d:.55"><b data-t="ex_2"></b><span data-t="ex_2p"></span></div>
+      <div class="r" style="--d:.65"><b data-t="ex_3"></b><span data-t="ex_3p"></span></div>
+    </div>
+  </div>
+  <div class="phone r" id="expPhone" style="--d:.2"><div class="scr"><iframe id="appFrame" title="Royi" src="about:blank" allow="autoplay; vibrate"></iframe></div></div>
+  <div class="again r" style="--d:.6"><button class="pill ghost" id="againBtn"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg><span data-t="ex_again"></span></button></div>
+</section>
+
+<!-- 11 RAILS -->
+<section class="slide light" id="s-rails">
+  <div class="left">
+    <div class="k r" data-t="rl_k"></div>
+    <h2><span class="ln"><span data-t="rl_h"></span></span></h2>
+    <p class="sub r" style="--d:.3;font-size:23px" data-t="rl_p"></p>
+    <div class="lic r" style="--d:.45"><b>Mural</b><span data-t="rl_lp"></span></div>
+  </div>
+  <div id="lanes"></div>
+</section>
+
+<!-- 12 CONNECT -->
+<section class="slide light" id="s-conn">
+  <div class="left">
+    <div class="k r" data-t="cn_k"></div>
+    <h2><span class="ln"><span data-t="cn_h"></span></span></h2>
+    <p class="sub r" style="--d:.3;font-size:22px" data-t="cn_p"></p>
+    <div class="pts">
+      <div class="r" style="--d:.45"><b data-t="cn_1"></b><span data-t="cn_1p"></span></div>
+      <div class="r" style="--d:.55"><b data-t="cn_2"></b><span data-t="cn_2p"></span></div>
+      <div class="r" style="--d:.65"><b data-t="cn_3"></b><span data-t="cn_3p"></span></div>
+    </div>
+  </div>
+  <div id="net" class="r" style="--d:.2"><svg viewBox="0 0 880 700"></svg><div class="hub"><img src="a/royi-mark.svg" alt=""></div></div>
+</section>
+
+<!-- 13 COMPETITION -->
+<section class="slide dark" id="s-cmp">
+  <div class="glow"></div>
+  <div class="hd"><div class="k r" data-t="cm_k"></div><h2><span class="ln"><span data-t="cm_h1"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="cm_h2"></span></span></h2></div>
+  <table id="mtx"></table>
+  <div class="pos r" style="--d:1"><span class="lbl" data-t="cm_pl"></span><p data-t="cm_pos"></p></div>
+</section>
+
+<!-- 14 MODEL -->
+<section class="slide dark" id="s-model">
+  <div class="glow b"></div>
+  <div class="hd"><div class="k r" data-t="md_k"></div><h2><span class="ln"><span data-t="md_h1"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="md_h2"></span></span></h2></div>
+  <div id="rev"></div>
+  <p class="key r" style="--d:1" data-t="md_key"></p>
+</section>
+
+<!-- 15 PLANS -->
+<section class="slide light" id="s-plans">
+  <div class="blob"></div>
+  <div class="hd"><div class="k r" data-t="pl_k"></div><h2><span class="ln"><span data-t="pl_h"></span></span></h2><p class="sub r" style="--d:.3" data-t="pl_note"></p></div>
+  <div id="plans"></div>
+</section>
+
+<!-- 16 GTM -->
+<section class="slide light" id="s-gtm">
+  <div class="left">
+    <div class="k r" data-t="gt_k"></div>
+    <h2><span class="ln"><span data-t="gt_h"></span></span></h2>
+    <div class="ph">
+      <div class="r" style="--d:.35"><span class="lbl" data-t="gt_1l"></span><b data-t="gt_1"></b><span data-t="gt_1p"></span></div>
+      <div class="r" style="--d:.45"><span class="lbl" data-t="gt_2l"></span><b data-t="gt_2"></b><span data-t="gt_2p"></span></div>
+      <div class="r" style="--d:.55"><span class="lbl" data-t="gt_3l"></span><b data-t="gt_3"></b><span data-t="gt_3p"></span></div>
+    </div>
+  </div>
+  <div id="grow" class="r" style="--d:.2"><canvas width="1496" height="880"></canvas><div class="lg"><span><i style="background:#1B1424;border-radius:3px"></i><span data-t="gt_lg1"></span></span><span><i style="background:#FF8046"></i><span data-t="gt_lg2"></span></span><span><i style="background:#B565A0"></i><span data-t="gt_lg3"></span></span></div></div>
+  <div id="chan">
+    <div class="r" style="--d:.6"><b>35.000+</b><span data-t="gt_c1"></span></div>
+    <div class="r" style="--d:.7"><b data-t="gt_c2b"></b><span data-t="gt_c2"></span></div>
+    <div class="r" style="--d:.8"><b data-t="gt_c3b"></b><span data-t="gt_c3"></span></div>
+    <div class="r" style="--d:.9"><b data-t="gt_c4b"></b><span data-t="gt_c4"></span></div>
+  </div>
+</section>
+
+<!-- 17 MOAT -->
+<section class="slide dark" id="s-moat">
+  <div class="glow b"></div>
+  <div class="left">
+    <div class="k r" data-t="mo_k"></div>
+    <h2><span class="ln"><span data-t="mo_h"></span></span></h2>
+    <p class="sub r" style="--d:.3" data-t="mo_p"></p>
+  </div>
+  <div id="moat"></div>
+</section>
+
+<!-- 18 HORIZON -->
+<section class="slide dark" id="s-hz">
+  <div class="glow b"></div>
+  <div class="left">
+    <div class="k r" data-t="hz_k"></div>
+    <h2><span class="ln"><span data-t="hz_h1"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="hz_h2"></span></span></h2>
+    <p class="sub r" style="--d:.3;max-width:620px" data-t="hz_p"></p>
+    <div class="tr3" id="hzTraits"></div>
+  </div>
+  <div id="rings"></div>
+</section>
+
+<!-- 19 ROADMAP -->
+<section class="slide light" id="s-road">
+  <div class="blob"></div>
+  <div class="hd"><div class="k r" data-t="rm_k"></div><h2><span class="ln"><span data-t="rm_h"></span></span></h2></div>
+  <div id="road"><div class="line"><i></i></div><div class="steps" id="roadSteps"></div></div>
+</section>
+
+<!-- 20 CLOSE -->
+<section class="slide dark" id="s-end" data-norule="1">
+  <div class="copy">
+    <div class="k r" data-t="end_k"></div>
+    <h1><span class="ln"><span data-t="end_h1"></span></span><span class="ln"><span class="gt" style="--d:.12" data-t="end_h2"></span></span></h1>
+    <p class="lead r" style="--d:.5" data-t="end_p"></p>
+  </div>
+  <div class="chk r" style="--d:.8" id="endChk"></div>
+  <div class="royi spr r" style="--d:.9" data-s="celebrate-150" data-n="16" data-k=".9"></div>
+</section>
+
+</div></div>
+
+<div id="ui">
+  <button id="langBtn" aria-label="Language">ES</button>
+  <button id="idxBtn" aria-label="Index"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+  <button id="fsBtn" aria-label="Fullscreen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+</div>
+<div id="nav">
+  <button id="prevBtn" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button id="nextBtn" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button>
+</div>
+<div id="prog"></div>
+<div id="hint"></div>
+<div id="index" role="dialog" aria-label="Index"><button class="pill cr x" id="idxClose">✕</button><h4>ROYI</h4><ol id="idxList"></ol></div>
+
+<script>
+const T={es:{
+cov_k:'Diciembre 2026',cov_h1a:'El banco de la',cov_h1b:'industria creativa',
+cov_p:'Pagos, repartos y gestión del dinero de los creativos, en una sola app',
+cov_m1:'App en funcionamiento',cov_m2:'Infraestructura regulada',cov_m3:'Latinoamérica · EE. UU. · Europa',
+
+sum_k:'Resumen',sum_h:'Qué es Royi',
+sum:[['El problema','Una industria que genera miles de millones paga tarde, caro y con demasiados intermediarios'],
+['La solución','La plataforma financiera de la industria creativa: cobros, pagos y repartos en un solo lugar'],
+['Por qué ahora','El producto está terminado y la infraestructura regulada, lista para operar'],
+['El modelo','Ingresos por cada pago que pasa por Royi y por membresías'],
+['La ventaja','Conocemos la industria por dentro y llegamos a más de 35.000 profesionales']],
+
+mkt_k:'Mercado',mkt_h1:'Un mercado enorme',mkt_h2:'Con un reparto ineficiente',
+mkt_1l:'Copyright musical',mkt_1n:'47.200 M$',mkt_1:'Valor generado en 2024 por grabaciones y composiciones',
+mkt_2l:'Latinoamérica',mkt_2n:'+17,1 %',mkt_2:'Crecimiento de la música grabada en 2025, la región que más crece del mundo',
+mkt_3l:'Sociedades de gestión',mkt_3n:'228',mkt_3:'Entidades en 111 países, cada una con sus propias reglas y plazos',
+mkt_band:'Y la música es solo el principio: <em>cine, publicidad, fotografía y moda</em> tienen el mismo problema',
+
+mz_k:'Por qué es tan complejo',mz_h:'Así viaja el dinero de una canción',
+mz_heads:['Una canción','Dos derechos','Muchas fuentes','Intermediarios','Personas'],
+mz_cols:[[],['Grabación (máster)','Composición (obra)'],['Streaming','Radio y TV','Directo','Sincronización','Venta física'],['Plataformas','Distribuidora','Sello','Editorial','Sociedad local','Sociedades extranjeras'],['Artista','Productor','Compositores','Músicos','Mezcla y máster']],
+mz_song:'Royalties de',
+mz_f1b:'2–3 meses',mz_f1:'Para cobrar un stream',
+mz_f2b:'6–9 meses',mz_f2:'Para cobrar la radio, la televisión o un concierto',
+mz_f3b:'12–24 meses',mz_f3:'Para cobrar lo generado en otro país',
+mz_f4b:'424 M$',mz_f4:'Sin dueño identificado en un solo año, solo en derechos mecánicos de EE. UU.',
+
+ml_k:'El último tramo',ml_h:'Después, hay que repartirlo',
+ml_p:'Cada ingreso se divide entre artistas, productores, músicos y técnicos, a menudo en países distintos',
+ml_1:'Pagar a Latinoamérica es lento, caro y a veces imposible',
+ml_2:'Cada reparto se calcula y se paga persona a persona',
+ml_3:'El creativo no sabe cuándo ni cuánto va a cobrar',
+song_btn:'Repartir con Royi',song_btn2:'Ver el caos',song_in:'Ingreso',song_src:'Royalties del trimestre',song_split:'100 % repartido y pagado',
+song_tags:['Excel v7_final','¿Cuánto era?','PayPal','Transferencia','Wire de 4 días','Efectivo','“Ya te pago”','Comisión del 6 %'],
+
+hit_k:'De dónde venimos',hit_h:'Lo que aprendimos con The Hit',
+hit_p:'El mayor dolor del sector no estaba en encontrar talento ni en la contratación, sino en el dinero',
+hit_s1:'30.000',hit_s1l:'Creativos en la plataforma',hit_s2:'~200.000 $',hit_s2l:'Movidos en pagos',
+hit:[['La contratación no era el producto','La gente seguía contratando por sus vías de siempre'],
+['La comunidad sí interesó','30.000 creativos quisieron formar parte'],
+['Lo profesional se mezclaba con lo amateur','Costaba separar a los profesionales del resto'],
+['Todo giraba alrededor del dinero','Un sector mal pagado, con cobros tardíos y comisiones altas']],
+hit_concl:'Por eso Royi entra por el dinero y mantiene la comunidad',
+
+sol_k:'La solución',sol_h:'Una sola app para los pagos y la gestión de los creativos',
+sol_a:'Cobra y paga',sol_ap:'En segundos, a cualquier persona y en cualquier país',
+sol_b:'Reparte',sol_bp:'Cada ingreso se divide solo, según los porcentajes acordados',
+sol_c:'Ordena',sol_cp:'Cada pago y cada gasto quedan en su proyecto',
+sol_tour:'La app, hoy',tour_l:'Claro',tour_d:'Oscuro',
+tour_tabs:[['home','Inicio','<b>Todo de un vistazo.</b> Saldo, pagos pendientes y lo que te deben'],['projects','Proyectos','<b>Lo que cuesta de verdad un disco.</b> Personas, gastos y pagos en una vista'],['royalties','Royalties','<b>El reparto se define una vez.</b> Después, cada liquidación se paga sola'],['directory','Directorio','<b>A quién contratar.</b> Perfiles ordenados por pagos verificados'],['membership','Planes','<b>Gratis para empezar.</b> De pago para crecer']],
+
+biz_k:'Para empresas',biz_h:'Paga a todo tu equipo de una vez',
+biz_p:'Para sellos, productoras, agencias y mánagers que pagan a decenas de personas cada mes',
+biz_1:'Pagos en lote',biz_1p:'Uno o miles, en un solo paso',
+biz_2:'Coste real por proyecto',biz_2p:'Cada pago queda asignado a su proyecto',
+biz_3:'Control total',biz_3p:'Aprobaciones y trazabilidad de cada pago',
+biz_tabs:[['business','Resumen'],['payouts','Pagos en lote'],['projects','Proyectos'],['royalties','Royalties'],['reports','Métricas']],
+
+br_k:'Marca',br_h:'Un banco con la estética de su público',
+br_p:'Una personalidad propia que nos diferencia, sin perder la seriedad de un banco',
+br_1:'Serio con el dinero',br_1p:'Saldos y pagos limpios, sin adornos',
+br_3:'Royi, la mascota',br_3p:'Un sistema de progreso: cada pago verificado desbloquea prendas y da identidad al perfil',
+br_4:'Opcional',br_4p:'Cada usuario elige su experiencia: Studio, con Royi, o Essential, más sobria',
+br_c1:'Símbolo: sonido y balance',br_k1:'Tinta',br_k2:'Hueso',br_bal:'Disponible en USD',br_c3:'El dinero, sin ruido',
+br_cl:'Cuantos más pagos verificados, más prendas desbloquea tu Royi',br_c4:'Pagos verificados',
+
+ex_k:'La experiencia',ex_h1:'Cada pago',ex_h2:'Se vive como un logro',
+ex_p:'Mantén pulsado y desliza para enviar. Es la app real: pruébala',
+ex_1:'Retención',ex_1p:'Un pago que se celebra se recuerda',
+ex_2:'Marca',ex_2p:'Un gesto propio que se reconoce',
+ex_3:'Seguridad',ex_3p:'Evita envíos por error',
+ex_again:'Repetir',
+
+rl_k:'Infraestructura',rl_h:'Conectamos Latinoamérica con Estados Unidos y Europa',
+rl_p:'Pagos al instante entre cuentas Royi y en torno a un minuto al banco local',
+rl_lp:'Nuestro socio de pagos, regulado en EE. UU. Operamos sobre su licencia',
+sp_lanes:[['Entre cuentas Royi','Todo el mundo','Al instante',.25,1],['México','SPEI','~1 min',.9],['Brasil','PIX','~1 min',.9],['Colombia','Bre-B','~1 min',.9],['Europa','SEPA Instant','~1 min',.9],['Argentina','Transferencia local','< 5 min',1.5],['Estados Unidos','ACH y wire','En el día',2.4]],
+
+cn_k:'Integraciones',cn_h:'Nos conectamos con quien ya paga los derechos',
+cn_p:'Distribuidoras y sociedades de gestión pagan al artista o al sello. Royi reparte ese dinero entre todo el equipo',
+cn_1:'Cobro',cn_1p:'La distribuidora o la sociedad paga, como siempre',
+cn_2:'Conexión',cn_2p:'Royi recibe la liquidación, de forma automática o con un archivo',
+cn_3:'Reparto',cn_3p:'Cada persona cobra su parte en segundos',
+cn_nodes:[['Distribuidoras','Streaming y tiendas'],['Sociedades de gestión','Derechos de autor'],['Sellos','Másters'],['Editoriales','Edición']],
+cn_holder:'Artista o sello',cn_holder2:'Recibe el pago',cn_team:'Equipo',
+
+cm_k:'Competencia',cm_h1:'Otros pagan o reparten',cm_h2:'Royi hace las dos cosas',
+cm_rows:['Reparto por porcentajes','Obras con sus participantes','Gasto por proyecto','Pagos masivos'],
+cm_cols:['PayPal','Airwallex','Deel','Tipalti','Trolley','Royi'],
+cm_vals:[['n','n','n','n','n','y'],['n','n','n','n','n','y'],['n','n','Por contrato','n','n','y'],['15.000 por lote','1.000 por lote','n','y','y','y']],
+cm_pl:'La diferencia',cm_pos:'Hecho a medida para la industria creativa y sus particularidades. <em>Habla el idioma del sector.</em>',
+
+md_k:'Modelo de negocio',md_h1:'Ganamos con cada pago',md_h2:'Y con cada membresía',
+rev:[['01','Comisión por pago','Cada pago de una empresa a un creativo genera ingreso. Es la línea principal'],['02','Entrada y salida','Al cargar saldo y al retirarlo al banco'],['03','Membresías','Ingresos recurrentes de profesionales y empresas']],
+md_key:'Cuanto más dinero circula por Royi, <em>más crece el negocio y menos cuesta cada nuevo usuario</em>',
+
+pl_k:'Membresía',pl_h:'Gratis para empezar, de pago para crecer',
+pl_note:'Las membresías aportan ingresos recurrentes y fidelizan a quien más usa Royi',pl_bd:'Más popular',
+plans:[['Free','$0','','Para quien quiere cobrar',['Enviar y cobrar','1 proyecto activo','Su Royi y su armario']],['Member','$4.99','/mes','Para que te encuentren',['Aparece en el directorio','Contacta con gente nueva','5 proyectos activos']],['Pro','$9.99','/mes','Para quien paga a otros',['Proyectos ilimitados','Pagos masivos y analítica','Lectura de recibos','Retiradas inmediatas'],1],['Business','A medida','','Para sellos, productoras y agencias',['Equipo y aprobaciones','Pagos masivos','Informes por proyecto','Búsqueda de talento']]],
+
+gt_k:'Cómo crecemos',gt_h:'Entramos por quien paga. Crecemos por quien cobra',
+gt_1l:'Fase 1',gt_1:'Empresas que pagan a muchos creativos',gt_1p:'Sellos, productoras, agencias y mánagers. Un solo cliente trae decenas o cientos de personas',
+gt_2l:'Fase 2',gt_2:'Cada cobro abre una cuenta',gt_2p:'Quien cobra recibe el dinero en Royi y se queda con una cuenta activa, sin coste de captación',
+gt_3l:'Fase 3',gt_3:'Los creativos se pagan entre ellos',gt_3p:'Productores, músicos y técnicos se contratan y se pagan dentro de Royi. La red crece sola',
+gt_lg1:'Empresa',gt_lg2:'Quien cobra',gt_lg3:'Pago entre creativos',
+gt_c1:'Profesionales del sector en nuestra base, con ganadores de un Grammy',
+gt_c2b:'Eventos',gt_c2:'Charlas, festivales y encuentros donde se cierran los acuerdos',
+gt_c3b:'Págame en Royi',gt_c3:'Una tarjeta con QR que cada usuario comparte para cobrar',
+gt_c4b:'Integraciones',gt_c4:'Distribuidoras y sociedades como canal hacia sus miembros',
+
+mo_k:'Por qué nosotros',mo_h:'Ventaja competitiva',
+mo_p:'No existe una plataforma así para la industria creativa, hecha por gente que conoce cómo funciona por dentro',
+moat:[['01','Hecha para el sector','Repartos, royalties y proyectos de serie, no adaptados'],['02','Conocimiento de la industria','Años trabajando con artistas, sellos y productoras'],['03','35.000+ profesionales','Acceso directo a la red desde el primer día'],['04','Cuanto más se usa, más vale','Repartos, historial y reputación se quedan en Royi']],
+
+hz_k:'Más allá de la música',hz_h1:'Empezamos por la música',hz_h2:'Porque es lo más difícil',
+hz_p:'Si funciona con los repartos de una canción, funciona en cualquier industria creativa',
+hz_traits:['Equipos que cambian en cada proyecto','Colaboradores en varios países','Ingresos irregulares'],
+hz_r:['Música','Cine y audiovisual','Publicidad y fotografía','Moda y diseño','Eventos y creadores'],
+
+rm_k:'Hoja de ruta',rm_h:'Dónde empezamos y adónde vamos',rm_here:'Estamos aquí',
+rm:[['Empresas pequeñas','Sellos independientes, productoras y mánagers. Pulimos el producto con uso real'],
+['Una gran compañía','Un primer cliente grande que valida el producto y multiplica el volumen'],
+['Tarjeta Royi','Cobrar y pagar en el súper al momento. Royi pasa a ser la cuenta del día a día'],
+['El pago preferente del sector','Conectados con las grandes empresas, Royi centraliza todos los cobros del creativo'],
+['Productos financieros','Con un historial de cobros real, productos pensados para ingresos irregulares']],
+
+end_k:'Lo siguiente',end_h1:'Ya funciona',end_h2:'Ahora toca que se vea',
+end_p:'El producto está construido y la infraestructura, lista. El siguiente paso es llevar Royi a cada sello, productora y estudio',
+end_chk:['App en funcionamiento','Infraestructura regulada','35.000+ profesionales para empezar'],
+hint:'← → o espacio para avanzar',
+},en:{
+cov_k:'December 2026',cov_h1a:'The bank of the',cov_h1b:'creative industry',
+cov_p:'Payments, splits and money management for creatives, in one app',
+cov_m1:'Live app',cov_m2:'Regulated infrastructure',cov_m3:'Latin America · US · Europe',
+
+sum_k:'Summary',sum_h:'What Royi is',
+sum:[['The problem','An industry that generates billions pays late, at high cost and through too many intermediaries'],
+['The solution','The financial platform of the creative industry: income, payments and splits in one place'],
+['Why now','The product is finished and the regulated infrastructure is ready to operate'],
+['The model','Revenue from every payment through Royi and from memberships'],
+['The edge','We know the industry from the inside and reach more than 35,000 professionals']],
+
+mkt_k:'Market',mkt_h1:'A huge market',mkt_h2:'With inefficient payouts',
+mkt_1l:'Music copyright',mkt_1n:'$47.2B',mkt_1:'Value generated in 2024 by recordings and compositions',
+mkt_2l:'Latin America',mkt_2n:'+17.1%',mkt_2:'Growth in recorded music in 2025, the fastest-growing region in the world',
+mkt_3l:'Collecting societies',mkt_3n:'228',mkt_3:'Organisations in 111 countries, each with its own rules and timelines',
+mkt_band:'And music is only the start: <em>film, advertising, photography and fashion</em> have the same problem',
+
+mz_k:'Why it’s so complex',mz_h:'How a song’s money travels',
+mz_heads:['One song','Two rights','Many sources','Intermediaries','People'],
+mz_cols:[[],['Recording (master)','Composition (work)'],['Streaming','Radio and TV','Live','Sync','Physical sales'],['Platforms','Distributor','Label','Publisher','Local society','Foreign societies'],['Artist','Producer','Songwriters','Musicians','Mix and master']],
+mz_song:'Royalties of',
+mz_f1b:'2–3 months',mz_f1:'To get paid for a stream',
+mz_f2b:'6–9 months',mz_f2:'To get paid for radio, TV or a concert',
+mz_f3b:'12–24 months',mz_f3:'To get paid for what was earned abroad',
+mz_f4b:'$424M',mz_f4:'With no identified owner in a single year, in US mechanical rights alone',
+
+ml_k:'The last mile',ml_h:'Then it has to be split',
+ml_p:'Every payment is divided between artists, producers, musicians and engineers, often in different countries',
+ml_1:'Paying Latin America is slow, expensive and sometimes impossible',
+ml_2:'Every split is worked out and paid person by person',
+ml_3:'Creatives never know when or how much they’ll get paid',
+song_btn:'Split it with Royi',song_btn2:'Show the mess',song_in:'Income',song_src:'Quarterly royalties',song_split:'100% split and paid',
+song_tags:['Excel v7_final','How much was it?','PayPal','Bank transfer','4-day wire','Cash','“I’ll pay you”','6% fee'],
+
+hit_k:'Where we come from',hit_h:'What we learned with The Hit',
+hit_p:'The industry’s biggest pain wasn’t finding talent or hiring. It was money',
+hit_s1:'30,000',hit_s1l:'Creatives on the platform',hit_s2:'~$200,000',hit_s2l:'Moved in payments',
+hit:[['Hiring wasn’t the product','People kept hiring through their usual channels'],
+['Community did work','30,000 creatives wanted to be part of it'],
+['Professional and amateur got mixed','It was hard to tell professionals apart'],
+['It was all about money','An underpaid industry, with late payments and high fees']],
+hit_concl:'That’s why Royi comes in through money and keeps the community',
+
+sol_k:'The solution',sol_h:'One app for creatives’ payments and money management',
+sol_a:'Get paid and pay',sol_ap:'In seconds, to anyone, in any country',
+sol_b:'Split',sol_bp:'Every payment divides itself by the agreed percentages',
+sol_c:'Keep track',sol_cp:'Every payment and expense sits in its project',
+sol_tour:'The app today',tour_l:'Light',tour_d:'Dark',
+tour_tabs:[['home','Home','<b>Everything at a glance.</b> Balance, pending payments and what you’re owed'],['projects','Projects','<b>What a record really costs.</b> People, expenses and payments in one view'],['royalties','Royalties','<b>Set the split once.</b> Every statement then pays itself'],['directory','Directory','<b>Who to hire.</b> Profiles ranked by verified payments'],['membership','Plans','<b>Free to start.</b> Paid to grow']],
+
+biz_k:'For companies',biz_h:'Pay your whole team at once',
+biz_p:'For labels, production companies, agencies and managers who pay dozens of people every month',
+biz_1:'Batch payments',biz_1p:'One or thousands, in a single step',
+biz_2:'Real cost per project',biz_2p:'Every payment lands in its project',
+biz_3:'Full control',biz_3p:'Approvals and a trail for every payment',
+biz_tabs:[['business','Overview'],['payouts','Batch payments'],['projects','Projects'],['royalties','Royalties'],['reports','Metrics']],
+
+br_k:'Brand',br_h:'A bank that looks like its audience',
+br_p:'A personality of its own that sets us apart, without losing the seriousness of a bank',
+br_1:'Serious about money',br_1p:'Clean balances and payments, no decoration',
+br_3:'Royi, the mascot',br_3p:'A progress system: every verified payment unlocks clothes and gives the profile an identity',
+br_4:'Optional',br_4p:'Each user picks an experience: Studio, with Royi, or Essential, plainer',
+br_c1:'Mark: sound and balance',br_k1:'Ink',br_k2:'Bone',br_bal:'Available in USD',br_c3:'Money, without noise',
+br_cl:'The more verified payments, the more clothes your Royi unlocks',br_c4:'Verified payments',
+
+ex_k:'The experience',ex_h1:'Every payment',ex_h2:'Feels like a win',
+ex_p:'Press, hold and swipe up to send. This is the real app: try it',
+ex_1:'Retention',ex_1p:'A celebrated payment is a remembered one',
+ex_2:'Brand',ex_2p:'A gesture of our own that people recognise',
+ex_3:'Safety',ex_3p:'No sending by mistake',
+ex_again:'Again',
+
+rl_k:'Infrastructure',rl_h:'We connect Latin America with the US and Europe',
+rl_p:'Instant payments between Royi accounts and about a minute to a local bank',
+rl_lp:'Our payments partner, regulated in the US. We run on its licence',
+sp_lanes:[['Between Royi accounts','Worldwide','Instant',.25,1],['Mexico','SPEI','~1 min',.9],['Brazil','PIX','~1 min',.9],['Colombia','Bre-B','~1 min',.9],['Europe','SEPA Instant','~1 min',.9],['Argentina','Local transfer','< 5 min',1.5],['United States','ACH and wire','Same day',2.4]],
+
+cn_k:'Integrations',cn_h:'We plug into whoever already pays the rights',
+cn_p:'Distributors and collecting societies pay the artist or the label. Royi splits that money across the whole team',
+cn_1:'Payment',cn_1p:'The distributor or society pays, as always',
+cn_2:'Connection',cn_2p:'Royi receives the statement, automatically or as a file',
+cn_3:'Split',cn_3p:'Everyone gets their share in seconds',
+cn_nodes:[['Distributors','Streaming and stores'],['Collecting societies','Authors’ rights'],['Labels','Masters'],['Publishers','Publishing']],
+cn_holder:'Artist or label',cn_holder2:'Receives the payment',cn_team:'Team',
+
+cm_k:'Competition',cm_h1:'Others pay or split',cm_h2:'Royi does both',
+cm_rows:['Percentage splits','Works with their contributors','Spend by project','Mass payouts'],
+cm_cols:['PayPal','Airwallex','Deel','Tipalti','Trolley','Royi'],
+cm_vals:[['n','n','n','n','n','y'],['n','n','n','n','n','y'],['n','n','Per contract','n','n','y'],['15,000 per batch','1,000 per batch','n','y','y','y']],
+cm_pl:'The difference',cm_pos:'Built for the creative industry and its particulars. <em>It speaks the industry’s language.</em>',
+
+md_k:'Business model',md_h1:'We earn on every payment',md_h2:'And every membership',
+rev:[['01','Fee per payment','Every payment from a company to a creative generates revenue. The main line'],['02','Money in and out','When funds are added and withdrawn to a bank'],['03','Memberships','Recurring revenue from professionals and companies']],
+md_key:'The more money flows through Royi, <em>the more the business grows and the less each new user costs</em>',
+
+pl_k:'Membership',pl_h:'Free to start, paid to grow',
+pl_note:'Memberships bring recurring revenue and keep the people who use Royi most',pl_bd:'Most popular',
+plans:[['Free','$0','','For those who want to get paid',['Send and get paid','1 active project','Their Royi and its wardrobe']],['Member','$4.99','/mo','To be found',['Listed in the directory','Reach new people','5 active projects']],['Pro','$9.99','/mo','For those who pay others',['Unlimited projects','Mass payouts and analytics','Receipt reading','Instant withdrawals'],1],['Business','Custom','','For labels, production companies and agencies',['Team and approvals','Mass payouts','Reports by project','Talent search']]],
+
+gt_k:'How we grow',gt_h:'We come in through the payer. We grow through the payee',
+gt_1l:'Phase 1',gt_1:'Companies that pay many creatives',gt_1p:'Labels, production companies, agencies and managers. One client brings dozens or hundreds of people',
+gt_2l:'Phase 2',gt_2:'Every payout opens an account',gt_2p:'Whoever gets paid receives the money in Royi and keeps an active account, at no acquisition cost',
+gt_3l:'Phase 3',gt_3:'Creatives pay each other',gt_3p:'Producers, musicians and engineers hire and pay each other inside Royi. The network grows on its own',
+gt_lg1:'Company',gt_lg2:'Payee',gt_lg3:'Creative to creative',
+gt_c1:'Industry professionals in our database, Grammy winners among them',
+gt_c2b:'Events',gt_c2:'Talks, festivals and meetups where deals get done',
+gt_c3b:'Pay me on Royi',gt_c3:'A QR card every user shares to get paid',
+gt_c4b:'Integrations',gt_c4:'Distributors and societies as a channel to their members',
+
+mo_k:'Why us',mo_h:'Competitive edge',
+mo_p:'There is no platform like this for the creative industry, built by people who know how it works from the inside',
+moat:[['01','Built for the industry','Splits, royalties and projects out of the box, not adapted'],['02','Industry knowledge','Years working with artists, labels and production companies'],['03','35,000+ professionals','Direct access to the network from day one'],['04','The more it’s used, the more it’s worth','Splits, history and reputation stay in Royi']],
+
+hz_k:'Beyond music',hz_h1:'We start with music',hz_h2:'Because it’s the hardest',
+hz_p:'If it works for a song’s splits, it works for any creative industry',
+hz_traits:['Teams that change with every project','Collaborators in several countries','Irregular income'],
+hz_r:['Music','Film and video','Advertising and photography','Fashion and design','Events and creators'],
+
+rm_k:'Roadmap',rm_h:'Where we start and where we’re going',rm_here:'We are here',
+rm:[['Small companies','Independent labels, production companies and managers. We refine the product with real use'],
+['One large company','A first large client that validates the product and multiplies volume'],
+['Royi card','Get paid and pay at the supermarket straight away. Royi becomes the everyday account'],
+['The industry’s preferred payment','Connected to the big companies, Royi brings all of a creative’s income together'],
+['Financial products','With a real payment history, products designed for irregular income']],
+
+end_k:'What’s next',end_h1:'It works',end_h2:'Now it has to be seen',
+end_p:'The product is built and the infrastructure is ready. The next step is putting Royi in every label, production company and studio',
+end_chk:['Live app','Regulated infrastructure','35,000+ professionals to start with'],
+hint:'← → or space to move',
+}};
+
+let L=(()=>{try{return localStorage.getItem('royi-deck-lang')||'es'}catch(e){return 'es'}})();
+const t=k=>T[L][k];
+
+/* =================== STAGE =================== */
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')];
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.position='absolute';stage.style.left='50%';stage.style.top='50%';stage.style.transform=`translate(-50%,-50%) scale(${s})`;if(typeof layoutMaze==='function')try{layoutMaze()}catch(e){}}
+addEventListener('resize',fit);
+
+/* sprites */
+const SPR={};const sprEls=[];
+function initSpr(el){const k=+el.dataset.k||1;const W=222*k,H=252*k;el.style.width=W+'px';el.style.height=H+'px';
+  setSheet(el,el.dataset.s,+el.dataset.n);sprEls.push(el)}
+function setSheet(el,s,n){const k=+el.dataset.k||1;el.dataset.s=s;el.dataset.n=n;el._f=0;
+  el.style.backgroundImage=`url(a/${s}.png)`;el.style.backgroundSize=`${222*k*n}px ${252*k}px`;el.style.backgroundPosition='0 0'}
+document.querySelectorAll('.spr').forEach(initSpr);
+let lastTick=0;
+function tick(ts){if(ts-lastTick>105){lastTick=ts;const cur=slides[idx];
+  for(const el of sprEls){if(!cur.contains(el))continue;if(el._hold)continue;const n=+el.dataset.n,k=+el.dataset.k||1;el._f=(el._f+1)%n;
+    if(el._once&&el._f===0){el._f=n-1;el._hold=1}
+    el.style.backgroundPosition=`${-el._f*222*k}px 0`}}
+  requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* audio */
+let AC=null,sound=(()=>{try{return localStorage.getItem('royi-deck-snd')!=='0'}catch(e){return true}})();
+function ac(){if(!sound)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state==='suspended')AC.resume();return AC}
+function note(a,f,at,len,v=.06,type='square'){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,at);g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.008);g.gain.setValueAtTime(v,at+len*.7);g.gain.linearRampToValueAtTime(0,at+len);o.connect(g).connect(a.destination);o.start(at);o.stop(at+len+.02)}
+const ARP=[220,277.18,329.63,440,554.37,659.25,880];let chg=null;
+function chargeStart(){const a=ac();if(!a||chg)return;const o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=ARP[0];g.gain.value=.03;o.connect(g).connect(a.destination);o.start();chg={o,g}}
+function chargeP(p){if(chg&&AC)chg.o.frequency.setValueAtTime(ARP[Math.min(6,Math.floor(p*7))],AC.currentTime)}
+function chargeStop(){if(!chg||!AC)return;const {o,g}=chg;chg=null;g.gain.setValueAtTime(g.gain.value,AC.currentTime);g.gain.linearRampToValueAtTime(0,AC.currentTime+.04);o.stop(AC.currentTime+.05)}
+function fire(){chargeStop();const a=ac();if(!a)return;const t0=a.currentTime,len=.22,b=a.createBuffer(1,Math.ceil(a.sampleRate*len),a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=a.createBufferSource();n.buffer=b;const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.2;bp.frequency.setValueAtTime(400,t0);bp.frequency.exponentialRampToValueAtTime(3200,t0+len);const g=a.createGain();g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.08,t0+.05);g.gain.exponentialRampToValueAtTime(.0001,t0+len);n.connect(bp).connect(g).connect(a.destination);n.start(t0);note(a,987.77,t0+.16,.06);note(a,1318.51,t0+.22,.14)}
+const FAN=[[392,0,.08],[392,.11,.08],[523.25,.22,.08],[587.33,.33,.08],[659.25,.48,.1],[587.33,.62,.07],[783.99,.74,.62]],BASS=[[130.81,0,.4],[196,.48,.24],[261.63,.74,.62]];
+function fanfare(){const a=ac();if(!a)return;const t0=a.currentTime+.02;FAN.forEach(([f,s,l])=>note(a,f,t0+s,l,.05));note(a,783.99*1.5,t0+.74,.62,.025);BASS.forEach(([f,s,l])=>note(a,f,t0+s,l,.08,'triangle'))}
+function blip(f=880){const a=ac();if(!a)return;note(a,f,a.currentTime,.06,.035)}
+function whoosh(){const a=ac();if(!a)return;const t0=a.currentTime;note(a,523.25,t0,.05,.025);note(a,783.99,t0+.05,.08,.025)}
+
+/* confetti */
+const CC=['#FF8046','#FFCF70','#C9A9E6','#6FCF97','#7EC8F5','#F59BB0'];
+function confetti(host,x,y,n=60,spread=1){for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';const a=Math.random()*Math.PI*2,r=(180+Math.random()*380)*spread;
+  c.style.cssText=`left:${x}px;top:${y}px;background:${CC[i%CC.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r*.7+160}px;--rz:${Math.random()*540}deg;--t:${1.2+Math.random()*1}s;width:${8+((i%3)*4)}px;height:${8+((i%3)*4)}px`;
+  host.appendChild(c);setTimeout(()=>c.remove(),2400)}}
+
+
+/* =================== TEXT =================== */
+function stripPx(){document.querySelectorAll('#stage *').forEach(el=>{if(el.children.length)return;if(!/Press Start/.test(getComputedStyle(el).fontFamily))return;const v=el.textContent,n=v.normalize('NFD').replace(/[̀-ͯ]/g,'');if(n!==v)el.textContent=n})}
+function tidy(){const st=document.getElementById('stage');
+  st.querySelectorAll('*').forEach(el=>{if(el.closest('svg,.brand,.bar'))return;const d=getComputedStyle(el).display;if(d==='inline')return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement.closest('.brand,.bar,.gt'))break;const s=n.nodeValue;const m=s.match(/^(\s*[“"¿¡(]?)(\p{Ll})/u);if(s.trim()){if(m)n.nodeValue=s.replace(m[0],m[1]+m[2].toUpperCase());break}}});
+  st.querySelectorAll('h1,h2').forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n,last=null;while((n=w.nextNode()))if(n.nodeValue.trim())last=n;if(last)last.nodeValue=last.nodeValue.replace(/\.\s*$/,'')})}
+function paint(){try{paint0()}catch(e){console.error(e)}}
+function paint0(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.innerHTML=v});
+  document.getElementById('langBtn').textContent=L==='es'?'EN':'ES';document.getElementById('hint').textContent=t('hint');
+  buildSum();buildMaze();buildSong();buildHit();buildTour();buildBiz();buildLanes();buildNet();buildMatrix();buildRev();buildPlans();buildMoat();buildRings();buildRoad();buildEnd();
+  try{tidy()}catch(e){};document.title=L==='es'?'Royi · El banco de la industria creativa':'Royi · The bank of the creative industry';buildIndex()}
+
+/* chrome per slide */
+slides.forEach((s,i)=>{const top=document.createElement('div');top.className='top';top.innerHTML=`<div class="brand"><img src="a/royi-mark.svg" alt="">royi</div><div class="num">${String(i+1).padStart(2,'0')}</div>`;s.prepend(top);
+  if(!s.dataset.norule){const r=document.createElement('div');r.className='rule';s.prepend(r)}});
+
+/* marks */
+const BARS=[['c',16,35.5,8],['r',12,53,17,60,8.5],['r',40,31,17,108,8.5],['r',68,8,16,155,8],['r',95,44,16,95,8],['r',123,70,16,44,8],['c',131,131.5,8]];
+function shape(b,cls,extra=''){return b[0]==='c'?`<circle class="${cls}" cx="${b[1]}" cy="${b[2]}" r="${b[3]}" ${extra}/>`:`<rect class="${cls}" x="${b[1]}" y="${b[2]}" width="${b[3]}" height="${b[4]}" rx="${b[5]}" ${extra}/>`}
+function buildMark(g,grad){g.innerHTML=BARS.map((b,i)=>shape(b,'mkline',`pathLength="1" stroke="#C9A9E6" style="--i:${i}"`)).join('')+BARS.map((b,i)=>shape(b,'mkfill mkbar',`fill="url(#${grad})" style="animation-delay:${-i*.18}s"`)).join('')}
+buildMark(document.getElementById('mkg'),'cg');buildMark(document.getElementById('bmk'),'bg2');
+(function(){const g=document.querySelector('#build .grid');let h='',i=0;for(let x=8;x<=139;x+=14){h+=`<line x1="${x}" y1="-6" x2="${x}" y2="176" pathLength="1" style="--i:${i++}"/>`}for(let y=8;y<=163;y+=14){h+=`<line x1="-6" y1="${y}" x2="152" y2="${y}" pathLength="1" style="--i:${i++}"/>`}
+  h+=`<circle cx="73.5" cy="85.5" r="66" fill="none" stroke="rgba(255,128,70,.3)" stroke-width=".5" pathLength="1" class="mkline" style="--i:9"/>`;g.innerHTML=h})();
+
+/* summary */
+function buildSum(){document.getElementById('sumRows').innerHTML=t('sum').map((r,i)=>`<div class="row r" style="--d:${.3+i*.1}"><span class="lbl">${r[0]}</span><b>${r[1]}</b></div>`).join('')}
+
+/* maze */
+let mazeT=0;
+function buildMaze(){const m=document.getElementById('maze');m.querySelectorAll('.mc').forEach(e=>e.remove());const cols=t('mz_cols'),heads=t('mz_heads');const X=[0,280,610,900,1210];
+  cols.forEach((c,ci)=>{const d=document.createElement('div');d.className='mc';d.style.left=X[ci]+'px';
+    d.innerHTML=`<span class="lbl">${heads[ci]}</span>`+(ci===0?`<div class="ch song"><small>${t('mz_song')}</small>“Madrugada”</div>`:c.map(x=>`<div class="ch${ci===4?' ppl':''}">${x}</div>`).join(''));m.appendChild(d)});
+  requestAnimationFrame(()=>layoutMaze())}
+function layoutMaze(){const m=document.getElementById('maze'),svg=m.querySelector('svg');const cols=[...m.querySelectorAll('.mc')].map(c=>[...c.querySelectorAll('.ch')]);let h='';
+  const R=e=>({x:e.parentElement.offsetLeft+e.offsetLeft+e.offsetWidth,y:e.parentElement.offsetTop+e.offsetTop+e.offsetHeight/2}),Lf=e=>({x:e.parentElement.offsetLeft+e.offsetLeft,y:e.parentElement.offsetTop+e.offsetTop+e.offsetHeight/2});
+  for(let ci=0;ci<cols.length-1;ci++)cols[ci].forEach((a,ai)=>cols[ci+1].forEach((b,bi)=>{const p=R(a),q=Lf(b),mx=(p.x+q.x)/2;h+=`<path pathLength="1" data-a="${ci}-${ai}" data-b="${ci+1}-${bi}" style="--c:${ci};--h:${ci}" d="M${p.x} ${p.y} C ${mx} ${p.y}, ${mx} ${q.y}, ${q.x} ${q.y}"/>`}));
+  svg.setAttribute('viewBox',`0 0 ${m.offsetWidth} ${m.offsetHeight}`);svg.innerHTML=h}
+function runMaze(){const m=document.getElementById('maze');m.classList.remove('draw','done');void m.offsetWidth;m.classList.add('draw');clearInterval(mazeT);
+  const colEls=[...m.querySelectorAll('.mc')].map(c=>c.querySelectorAll('.ch').length);
+  const hot=()=>{if(slides[idx].id!=='s-maze'){clearInterval(mazeT);return}m.querySelectorAll('path.hot').forEach(p=>p.classList.remove('hot'));void m.offsetWidth;let cur=0;
+    for(let ci=0;ci<colEls.length-1;ci++){const nx=Math.floor(Math.random()*colEls[ci+1]);const p=m.querySelector(`path[data-a="${ci}-${cur}"][data-b="${ci+1}-${nx}"]`);if(p){p.classList.add('hot');p.parentNode.appendChild(p)}cur=nx}};
+  setTimeout(()=>{m.classList.add('done');hot();mazeT=setInterval(hot,2700)},2600)}
+
+/* song */
+const PEOPLE=[['Ana Lucía Ortega','Artista','p3',30],['Bruno Vidal','Producción','p12',18],['Carmen Vega','Composición','p5',12],['Diego Luján','Composición','p7',12],['Inés Carrasco','Feat.','p9',10],['Leo Vargas','Guitarra','p14',6],['Nico Reyes','Mezcla','p18',5],['Irene Soto','Master','p21',3],['Sello Aurora','Sello','',4]];
+const ROLES_EN={'Artista':'Artist','Producción':'Production','Composición':'Songwriting','Feat.':'Feature','Guitarra':'Guitar','Mezcla':'Mixing','Master':'Mastering','Sello':'Label'};
+
+const SPLITC=['#FF8046','#E36F6C','#B565A0','#915BB1','#6A3F8E','#FFCF70','#C9A9E6','#6FCF97','#1B1424'];
+let songOrdered=false;
+const chaosPos=[[540,40],[340,130],[570,215],[320,300],[560,385],[350,470],[580,550],[300,610],[540,640]];
+const orderPos=PEOPLE.map((_,i)=>[560,30+i*64]);
+function buildSong(){const box=document.getElementById('song');box.querySelectorAll('.who,.tag,.split,.splitlbl').forEach(e=>e.remove());
+  PEOPLE.forEach((p,i)=>{const d=document.createElement('div');d.className='who';d.innerHTML=(p[2]?`<img src="a/${p[2]}.jpg" alt="">`:`<img src="a/royi-mark.svg" alt="" style="background:#1B1424;padding:10px;object-fit:contain">`)+`<div><b>${p[0]}</b><span>${L==='en'?ROLES_EN[p[1]]:p[1]}</span></div><div class="pct">${p[3]}%</div><div class="ok">✓</div>`;box.appendChild(d)});
+  t('song_tags').forEach((tx,i)=>{const s=document.createElement('div');s.className='tag';s.textContent=tx;const p=chaosPos[i];s.style.left=(p[0]-110+(i%2?-30:20))+'px';s.style.top=(p[1]+(i%2?40:-28))+'px';s.style.setProperty('--r',(i%2?3:-4)+'deg');box.appendChild(s)});
+  const sp=document.createElement('div');sp.className='split';sp.innerHTML=PEOPLE.map((p,i)=>`<i style="flex:${p[3]};background:${SPLITC[i]};transition-delay:${i*.06}s"></i>`).join('');box.appendChild(sp);
+  const sl=document.createElement('div');sl.className='splitlbl';sl.textContent=t('song_split');box.appendChild(sl);
+  layoutSong(false);document.querySelector('#orderBtn span').textContent=t(songOrdered?'song_btn2':'song_btn')}
+function layoutSong(anim){const box=document.getElementById('song'),ws=box.querySelectorAll('.who'),pos=songOrdered?orderPos:chaosPos;
+  ws.forEach((w,i)=>{w.style.left=pos[i][0]+'px';w.style.top=(pos[i][1]-30)+'px'});
+  const svg=box.querySelector('svg');const sx=220,sy=325;
+  svg.innerHTML=pos.map(([x,y],i)=>{if(songOrdered)return `<path d="M${sx} ${sy} C ${sx+150} ${sy}, ${x-160} ${y}, ${x} ${y}" stroke="${SPLITC[i]}" stroke-width="2" fill="none" opacity=".55"/>`;
+    const mx=(sx+x)/2+((i%3)-1)*80,my=(sy+y)/2+((i%2)?-70:70);return `<path d="M${sx} ${sy} Q ${mx} ${my} ${x} ${y}" stroke="#1B1424" stroke-width="1.4" fill="none" stroke-dasharray="${i%2?'4 6':'2 5'}" opacity=".35"/>`}).join('');
+  box.classList.toggle('chaos',!songOrdered);box.classList.toggle('order',songOrdered);box.classList.remove('paid');
+  if(songOrdered&&anim)setTimeout(()=>{box.classList.add('paid')},900)}
+document.getElementById('orderBtn').onclick=()=>{songOrdered=!songOrdered;layoutSong(true);document.querySelector('#orderBtn span').textContent=t(songOrdered?'song_btn2':'song_btn')};
+
+/* the hit */
+function buildHit(){document.getElementById('lessons').innerHTML=t('hit').map((l,i)=>`<div class="lesson r" style="--d:${.55+i*.12}"><b>${l[0]}</b><span>${l[1]}</span></div>`).join('')}
+
+/* tour */
+let tourTab='home',tourTheme='light';
+const tourImgs={home:['m-home','m-home-dark'],projects:['m-projects','m-projects-dark'],royalties:['m-royalties','m-royalties-dark'],directory:['m-directory','m-directory-dark'],membership:['m-membership','m-membership-dark']};
+(function(){const scr=document.getElementById('tourScr');new Set(Object.values(tourImgs).flat()).forEach(n=>{const im=document.createElement('img');im.src=`a/${n}.webp`;im.alt='';im.dataset.n=n;scr.appendChild(im)})})();
+function showTour(){const n=tourImgs[tourTab][tourTheme==='dark'?1:0];document.getElementById('tourScr').classList.toggle('dk',tourTheme==='dark'&&n.endsWith('dark'));document.querySelectorAll('#tourScr img').forEach(im=>im.classList.toggle('on',im.dataset.n===n));
+  document.querySelectorAll('#tourTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===tourTab));
+  document.getElementById('tourCap').innerHTML=t('tour_tabs').find(r=>r[0]===tourTab)[2]}
+function buildTour(){const tb=document.getElementById('tourTabs');tb.innerHTML=t('tour_tabs').map(r=>`<button data-v="${r[0]}">${r[1]}</button>`).join('');
+  tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{tourTab=b.dataset.v;showTour()});showTour()}
+document.querySelectorAll('#tourThm button').forEach(b=>b.onclick=()=>{tourTheme=b.dataset.v;document.querySelectorAll('#tourThm button').forEach(x=>x.classList.toggle('on',x===b));showTour()});
+
+/* biz */
+let bizTab='business';
+(function(){const vp=document.getElementById('bizVp');['business','payouts','projects','royalties','reports'].forEach(n=>{const im=document.createElement('img');im.src=`a/d-${n}.webp`;im.alt='';im.dataset.n=n;vp.appendChild(im)})})();
+function showBiz(){document.querySelectorAll('#bizVp img').forEach(im=>im.classList.toggle('on',im.dataset.n===bizTab));document.querySelectorAll('#bizTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===bizTab))}
+function buildBiz(){const tb=document.getElementById('bizTabs');tb.innerHTML=t('biz_tabs').map(r=>`<button data-v="${r[0]}">${r[1]}</button>`).join('');tb.querySelectorAll('button').forEach(b=>b.onclick=()=>{bizTab=b.dataset.v;showBiz()});showBiz()}
+
+/* lanes */
+function buildLanes(){document.getElementById('lanes').innerHTML=t('sp_lanes').map((l,i)=>`<div class="lane r${l[4]?' hero':''}" style="--d:${.25+i*.08}"><b>${l[0]}<small>${l[1]}</small></b><div class="tr"><i style="--t:${l[3]}s;--d:${.25+i*.08}"></i></div><div class="tm">${l[2]}</div></div>`).join('')}
+
+/* net */
+let netRAF=0;
+const NP=[[100,170],[100,290],[100,410],[100,530]],AV=[['p3',800,90],['p12',830,200],['p5',800,310],['p9',830,420],['p14',800,530],['p18',830,640]];
+function buildNet(){const net=document.getElementById('net');net.querySelectorAll('.n,.av,.coin,.hold,.teamlbl').forEach(e=>e.remove());const svg=net.querySelector('svg');let h='';
+  t('cn_nodes').forEach((n,i)=>{const d=document.createElement('div');d.className='n';d.innerHTML=`${n[0]}<small>${n[1]}</small>`;d.style.left=NP[i][0]+'px';d.style.top=NP[i][1]+'px';net.appendChild(d);h+=`<path class="up" d="M${NP[i][0]+85} ${NP[i][1]} C 200 ${NP[i][1]}, 200 350, 255 350"/>`});
+  const hd=document.createElement('div');hd.className='hold';hd.innerHTML=`${t('cn_holder')}<small>${t('cn_holder2')}</small>`;net.appendChild(hd);h+=`<path class="mid" d="M405 350 L 445 350"/>`;
+  AV.forEach(([p,x,y])=>{const im=document.createElement('img');im.className='av';im.src=`a/${p}.jpg`;im.alt='';im.style.left=x+'px';im.style.top=y+'px';net.appendChild(im);h+=`<path d="M615 350 C 700 350, ${x-110} ${y}, ${x-30} ${y}"/>`});
+  const tl=document.createElement('div');tl.className='teamlbl lbl';tl.textContent=t('cn_team');net.appendChild(tl);
+  svg.innerHTML=h;for(let i=0;i<10;i++){const c=document.createElement('i');c.className='coin';net.appendChild(c)}}
+function runNet(){cancelAnimationFrame(netRAF);const net=document.getElementById('net'),paths=[...net.querySelectorAll('path')],coins=[...net.querySelectorAll('.coin')];const t0=performance.now();
+  const up=paths.filter(p=>p.classList.contains('up')),dn=paths.filter(p=>!p.classList.contains('up')&&!p.classList.contains('mid'));
+  const step=now=>{if(slides[idx].id!=='s-conn')return;const T=(now-t0)/1000;coins.forEach((c,i)=>{const ph=(T*.38+i*.1)%1;let p,u;if(ph<.45){p=up[i%up.length];u=ph/.45}else if(ph<.55){c.style.opacity=0;return}else{p=dn[i%dn.length];u=(ph-.55)/.45}
+      const len=p.getTotalLength(),pt=p.getPointAtLength(len*u);c.style.transform=`translate(${pt.x}px,${pt.y}px)`;c.style.opacity=u<.08?u/.08:u>.92?(1-u)/.08:1});netRAF=requestAnimationFrame(step)};netRAF=requestAnimationFrame(step)}
+
+/* matrix */
+function buildMatrix(){const c=t('cm_cols'),v=t('cm_vals');let h='<tr><th></th>'+c.map((x,i)=>`<th class="${i===5?'us':''}">${x}</th>`).join('')+'</tr>';
+  t('cm_rows').forEach((r,ri)=>{h+=`<tr class="r" style="--d:${.3+ri*.12}"><td>${r}</td>`+v[ri].map((x,ci)=>{const d=(.3+ri*.12+ci*.05).toFixed(2);const cell=x==='y'?`<span class="y" style="--d:${d}">✓</span>`:x==='n'?`<span class="n" style="--d:${d}">—</span>`:`<span class="p" style="--d:${d}">${x}</span>`;return `<td class="${ci===5?'us':''}">${cell}</td>`}).join('')+'</tr>'});
+  document.getElementById('mtx').innerHTML=h}
+
+/* revenue */
+function buildRev(){document.getElementById('rev').innerHTML=t('rev').map((r,i)=>`<div class="r${i===0?' main':''}" style="--d:${.35+i*.12}"><span class="lbl">${r[0]}</span><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')}
+(function(){const d=document.getElementById('dots');if(!d)return;let h='';for(let i=0;i<14;i++){h+=`<i style="offset-path:path('M40 80 C 140 10, 450 10, 556 80 C 450 150, 140 150, 40 80');--t:${5+(i%3)}s;--dl:${-i*.42}s"></i>`}d.innerHTML=h})();
+
+/* plans */
+function buildPlans(){document.getElementById('plans').innerHTML=t('plans').map((p,i)=>`<div class="plan r${p[5]?' pro':''}" style="--d:${.4+i*.1}">${p[5]?`<span class="bd">${t('pl_bd')}</span>`:''}<div class="nm">${p[0]}</div><div class="pr">${p[1]}<small>${p[2]}</small></div><div class="for">${p[3]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
+
+/* moat */
+function buildMoat(){document.getElementById('moat').innerHTML=t('moat').map((m,i)=>`<div class="r" style="--d:${.35+i*.1}"><span class="ic">${m[0]}</span><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('')}
+
+/* rings + next */
+function buildRings(){const R=[150,290,430,570,710];document.getElementById('rings').innerHTML=t('hz_r').map((n,i)=>`<div class="rg c${i}" style="width:${R[i]}px;height:${R[i]}px;--d:${.3+i*.15}"><span>${n}</span></div>`).join('');
+  document.getElementById('hzTraits').innerHTML=t('hz_traits').map((x,i)=>`<div class="r" style="--d:${.5+i*.1}"><i>✓</i>${x}</div>`).join('')}
+function buildRoad(){document.getElementById('roadSteps').innerHTML=t('rm').map((r,i)=>`<div class="st5 r${i===0?' now':''}" style="--d:${.5+i*.18}"><div class="dot"></div>${i===0?`<span class="here">${t('rm_here')}</span>`:''}<div class="cd"><div class="n">0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('')}
+const sty=document.createElement('style');sty.textContent='@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}} #rings .rg:not(.c0){animation:spin 120s linear infinite} #rings .rg:not(.c0) span{animation:spin 120s linear infinite reverse}';document.head.appendChild(sty);
+function buildEnd(){document.getElementById('endChk').innerHTML=t('end_chk').map(x=>`<span>${x}</span>`).join('')}
+
+/* experience: real app */
+const appFrame=document.getElementById('appFrame');
+appFrame.addEventListener('load',()=>{try{appFrame.contentWindow.addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}})}catch(e){}});
+function loadApp(){try{localStorage.setItem('royi.sounds','off')}catch(e){};appFrame.src='app/index.html?demo=send&r='+Date.now()+'#/'}
+function unloadApp(){appFrame.src='about:blank'}
+document.getElementById('againBtn').onclick=loadApp;
+
+/* growth canvas */
+let gRAF=0;
+function runGrow(){cancelAnimationFrame(gRAF);const cv=document.querySelector('#grow canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height;const nodes=[],edges=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const t0=performance.now();const add=(px,py,kind,now)=>{const a=rnd()*Math.PI*2,r=50+rnd()*120;const n={x:Math.max(40,Math.min(W-40,px+Math.cos(a)*r)),y:Math.max(40,Math.min(H-80,py+Math.sin(a)*r)),k:kind,b:now};nodes.push(n);return n};
+  const hubs=[[W*.2,H*.35],[W*.52,H*.58],[W*.82,H*.32]].map(([a,b])=>({x:a,y:b,k:2,b:t0}));nodes.push(...hubs);let last=0;
+  const step=now=>{if(slides[idx].id!=='s-gtm')return;if(now-last>80&&nodes.length<260){last=now;const src=nodes.length<45?hubs[Math.floor(rnd()*3)]:nodes[3+Math.floor(rnd()*(nodes.length-3))];const n=add(src.x,src.y,src.k===2?1:0,now);edges.push([src,n,now,src.k===2?0:1]);
+      if(nodes.length>60&&rnd()<.35){const o=nodes[3+Math.floor(rnd()*(nodes.length-3))];if(o!==n)edges.push([n,o,now,1])}}
+    x.clearRect(0,0,W,H);
+    for(const [a,b,s0,k] of edges){const p=Math.max(0,Math.min(1,(now-s0)/500));x.strokeStyle=k?'rgba(181,101,160,.35)':'rgba(27,20,36,.14)';x.lineWidth=2;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p);x.stroke()}
+    for(const n of nodes){const p=Math.max(0,Math.min(1,(now-n.b)/400));const r=(n.k===2?24:n.k===1?10:8)*p;x.fillStyle=n.k===2?'#1B1424':n.k===1?'#FF8046':'#B565A0';
+      if(n.k===2){x.fillRect(n.x-r,n.y-r,r*2,r*2)}else{x.beginPath();x.arc(n.x,n.y,r,0,7);x.fill()}}
+    gRAF=requestAnimationFrame(step)};gRAF=requestAnimationFrame(step)}
+
+/* =================== NAV =================== */
+let idx=0,step=0,busy=false;
+function enterHooks(s){const id=s.id;
+  if(id==='s-cover'||id==='s-brand'){const m=s.querySelector(id==='s-cover'?'.mk':'#build');m.classList.remove('draw','fill','play');void m.offsetWidth;m.classList.add('draw');
+    setTimeout(()=>m.classList.add('fill'),id==='s-cover'?1500:2100);setTimeout(()=>m.classList.add('play'),id==='s-cover'?2300:2900)}
+  if(id==='s-rails'){s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
+  if(id==='s-maze')runMaze();if(id==='s-conn')runNet();if(id==='s-gtm')runGrow();if(id==='s-exp')setTimeout(()=>{if(slides[idx].id==='s-exp')loadApp()},500)}
+let goT=null,goEnd=null;
+function go(n,dir,force){if(force&&busy&&goEnd){clearTimeout(goT);goEnd()}if(n<0||n>=slides.length||n===idx||busy)return;busy=true;const a=slides[idx],b=slides[n];
+  if(a.id==='s-exp'){unloadApp();try{window.focus()}catch(e){}}
+  a.classList.remove('on');a.classList.add('out');b.classList.add('in');if(dir<0)b.classList.add('back');
+  idx=n;enterHooks(b);updateChrome();
+  goEnd=()=>{a.classList.remove('out');b.classList.remove('in','back');b.classList.add('on');busy=false;goEnd=null};goT=setTimeout(goEnd,900);
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){}}
+function next(){go(idx+1,1)}
+function prev(){go(idx-1,-1)}
+function updateChrome(){const sl=slides[idx];const bg=sl.classList.contains('light')?'#F5EFE6':'#17111F';document.getElementById('prog').style.width=((idx+1)/slides.length*100)+'%';document.querySelectorAll('#idxList button').forEach((b,i)=>b.classList.toggle('cur',i===idx))}
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&/Arrow/.test(e.key))return;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){if(e.key==='Enter'&&e.target.tagName==='BUTTON')return;e.preventDefault();next();hideHint()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0,-1);else if(e.key==='End')go(slides.length-1,1);
+  else if(e.key==='f'||e.key==='F')fs();else if(e.key==='Escape')closeIdx();});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){dx<0?next():prev()}},{passive:true});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('button,a,input,iframe,.phone,.browser,#song,#net,#maze,.tabs,.seg,#index,#ui,#nav')||idxEl.classList.contains('open'))return;const r=document.getElementById('stage').getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prev():next();hideHint()});
+document.getElementById('nextBtn').onclick=()=>{next();hideHint()};document.getElementById('prevBtn').onclick=prev;
+function fs(){const d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
+document.getElementById('fsBtn').onclick=fs;
+document.getElementById('langBtn').onclick=()=>{L=L==='es'?'en':'es';try{localStorage.setItem('royi-deck-lang',L)}catch(e){}paint();if(slides[idx].id==='s-maze')runMaze()};
+const idxEl=document.getElementById('index');
+function buildIndex(){const titles=slides.map(s=>{const h=s.querySelector('h1,h2');return (h?[...h.querySelectorAll('.ln')].map(l=>l.textContent.trim()).filter(Boolean).join(' · ')||h.textContent:'').replace(/\s+/g,' ').trim()});
+  document.getElementById('idxList').innerHTML=titles.map((x,i)=>`<li><button data-i="${i}"><b>${String(i+1).padStart(2,'0')}</b>${x}</button></li>`).join('');
+  document.querySelectorAll('#idxList button').forEach(b=>b.onclick=e=>{e.stopPropagation();closeIdx();go(+b.dataset.i,+b.dataset.i>idx?1:-1,true)});updateChrome()}
+function closeIdx(){idxEl.classList.remove('open')}
+document.getElementById('idxBtn').onclick=()=>idxEl.classList.toggle('open');document.getElementById('idxClose').onclick=closeIdx;
+const hintEl=document.getElementById('hint');function hideHint(){hintEl.classList.add('hide')}setTimeout(hideHint,7000);
+let idleT;function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=0}addEventListener('pointermove',wake);addEventListener('pointerdown',wake);addEventListener('keydown',wake);wake();
+
+/* boot */
+paint();fit();
+document.fonts&&document.fonts.ready.then(()=>{layoutMaze()});
+const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+idx=start;slides[idx].classList.add('in');enterHooks(slides[idx]);updateChrome();setTimeout(()=>{slides[idx].classList.remove('in');slides[idx].classList.add('on')},900);
+
+
+(function(){const M={es:['¡Cobro recibido!','Prenda nueva desbloqueada','Pago verificado'],en:['Payment received!','New piece unlocked','Payment verified']};let i=0;
+function show(){const b=document.getElementById('royiBub');if(!b)return;const L=(document.documentElement.lang||'es').startsWith('en')?'en':'es';
+b.classList.add('go');setTimeout(()=>{b.textContent=M[L][i%3];i++;b.classList.remove('go');b.style.animation='none';void b.offsetWidth;b.style.animation=''},250)}
+show();setInterval(show,2600)})();
+</script>
+</body>
+</html>
