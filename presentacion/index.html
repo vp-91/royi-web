@@ -330,7 +330,8 @@ html[lang=en] #s-cover h1{font-size:128px}
 #s-exp h2{font-size:76px}
 #s-exp .pts{margin-top:30px}
 #expPhone{left:980px;top:96px}
-#expPhone .scr{background:#F6F1EA;isolation:isolate;transform:translateZ(0)}
+#expPhone .scr{background:#F6F1EA;isolation:isolate;transform:translateZ(0);-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+#expPhone .scr::after{content:'';position:absolute;inset:0;border-radius:47px;box-shadow:0 0 0 14px #0B080F;pointer-events:none;z-index:3}
 #expPhone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(.8564);border-radius:55px;overflow:hidden;background:#F6F1EA}
 #s-exp .again{position:absolute;left:1360px;top:790px}
 
@@ -1301,6 +1302,8 @@ let appOn=false;function loadApp(){appOn=true;try{localStorage.setItem('royi.sou
 function unloadApp(){if(!appOn)return;appOn=false;appFrame.src='about:blank'}
 const nearExp=i=>{const e=slides.findIndex(x=>x.id==='s-exp');return i===e||i===e-1};
 document.getElementById('againBtn').onclick=loadApp;
+/* Safari lets blurred (backdrop-filter) layers inside the iframe escape the rounded screen: none in the demo phone */
+appFrame.addEventListener('load',()=>{try{const d=appFrame.contentDocument;if(!d||!d.head)return;const st=d.createElement('style');st.textContent='*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';d.head.appendChild(st)}catch(e){}});
 
 /* growth canvas */
 let gRAF=0;
