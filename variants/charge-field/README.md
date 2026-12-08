@@ -12,3 +12,4 @@ Kept so none is lost. To restore one, copy its two files over `src/features/send
 - **v5-warp**: hyperspace stars over a fully blurred sheet (field="warp").
 - **v6-classic** (current): the first layout, the sheet stays readable (name and amount), hyperspace stars in the lane,
   status pill instead of the sound bars and label (field="classic").
+- **v7-classicUp**: like v6 with the streaks shooting straight up (field="classicUp").
