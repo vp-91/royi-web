@@ -493,7 +493,12 @@ html[lang=en] #s-cover h1{font-size:128px}
 #road .line i{position:absolute;left:0;top:0;height:100%;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 2.2s var(--out) .6s}
 .on #road .line i,.in #road .line i{transform:scaleX(1)}
 #road .steps{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-#road .st5{position:relative;padding-top:78px}
+#road .st5{position:relative;padding-top:78px;cursor:pointer}
+#road .st5 .cd{transition:background .35s,box-shadow .35s,transform .35s var(--out),color .35s}
+#road .st5:not(.now):hover .cd{transform:translateY(-3px)}
+#road .st5.lit .cd{background:linear-gradient(160deg,#FF8046,#C76A86 55%,#915BB1);color:#fff;box-shadow:0 30px 50px -26px rgba(145,91,177,.7);transform:translateY(-8px)}
+#road .st5.lit .cd p,#road .st5.lit .cd .n{color:rgba(255,255,255,.85)}
+#road .st5.lit .dot{background:var(--or);box-shadow:0 0 0 8px rgba(255,128,70,.18)}
 #road .st5 .cd{border-radius:26px;padding:26px;height:400px;box-shadow:inset 0 0 0 1px rgba(27,20,36,.1);background:rgba(255,253,248,.6)}
 #road .st5.now .cd{background:var(--ink2);color:var(--cream);box-shadow:none}
 #road .st5.now .cd p{color:var(--mute2)}
@@ -741,25 +746,7 @@ html[lang=en] #s-cover h1{font-size:128px}
   <div id="plans"></div>
 </section>
 
-<!-- 16 GTM -->
-<section class="slide light" id="s-gtm">
-  <div class="left">
-    <div class="k r" data-t="gt_k"></div>
-    <h2><span class="ln"><span data-t="gt_h"></span></span></h2>
-    <div class="ph">
-      <div class="r" style="--d:.35"><span class="lbl" data-t="gt_1l"></span><b data-t="gt_1"></b><span data-t="gt_1p"></span></div>
-      <div class="r" style="--d:.45"><span class="lbl" data-t="gt_2l"></span><b data-t="gt_2"></b><span data-t="gt_2p"></span></div>
-      <div class="r" style="--d:.55"><span class="lbl" data-t="gt_3l"></span><b data-t="gt_3"></b><span data-t="gt_3p"></span></div>
-    </div>
-  </div>
-  <div id="grow" class="r" style="--d:.2"><canvas width="1496" height="880"></canvas><div class="lg"><span><i style="background:#1B1424;border-radius:3px"></i><span data-t="gt_lg1"></span></span><span><i style="background:#FF8046"></i><span data-t="gt_lg2"></span></span><span><i style="background:#B565A0"></i><span data-t="gt_lg3"></span></span></div></div>
-  <div id="chan">
-    <div class="r" style="--d:.6"><b>35.000+</b><span data-t="gt_c1"></span></div>
-    <div class="r" style="--d:.7"><b data-t="gt_c2b"></b><span data-t="gt_c2"></span></div>
-    <div class="r" style="--d:.8"><b data-t="gt_c3b"></b><span data-t="gt_c3"></span></div>
-    <div class="r" style="--d:.9"><b data-t="gt_c4b"></b><span data-t="gt_c4"></span></div>
-  </div>
-</section>
+
 
 <!-- 17 MOAT -->
 <section class="slide dark" id="s-moat">
@@ -798,6 +785,26 @@ html[lang=en] #s-cover h1{font-size:128px}
     </div>
   </div>
   <div id="cert" class="r" style="--d:.3"></div>
+</section>
+
+<!-- 16 GTM -->
+<section class="slide light" id="s-gtm">
+  <div class="left">
+    <div class="k r" data-t="gt_k"></div>
+    <h2><span class="ln"><span data-t="gt_h"></span></span></h2>
+    <div class="ph">
+      <div class="r" style="--d:.35"><span class="lbl" data-t="gt_1l"></span><b data-t="gt_1"></b><span data-t="gt_1p"></span></div>
+      <div class="r" style="--d:.45"><span class="lbl" data-t="gt_2l"></span><b data-t="gt_2"></b><span data-t="gt_2p"></span></div>
+      <div class="r" style="--d:.55"><span class="lbl" data-t="gt_3l"></span><b data-t="gt_3"></b><span data-t="gt_3p"></span></div>
+    </div>
+  </div>
+  <div id="grow" class="r" style="--d:.2"><canvas width="1496" height="880"></canvas><div class="lg"><span><i style="background:#1B1424;border-radius:3px"></i><span data-t="gt_lg1"></span></span><span><i style="background:#FF8046"></i><span data-t="gt_lg2"></span></span><span><i style="background:#B565A0"></i><span data-t="gt_lg3"></span></span></div></div>
+  <div id="chan">
+    <div class="r" style="--d:.6"><b>35.000+</b><span data-t="gt_c1"></span></div>
+    <div class="r" style="--d:.7"><b data-t="gt_c2b"></b><span data-t="gt_c2"></span></div>
+    <div class="r" style="--d:.8"><b data-t="gt_c3b"></b><span data-t="gt_c3"></span></div>
+    <div class="r" style="--d:.9"><b data-t="gt_c4b"></b><span data-t="gt_c4"></span></div>
+  </div>
 </section>
 
 <!-- 19 ROADMAP -->
@@ -904,7 +911,7 @@ ex_k:'La experiencia',ex_h1:'Cada pago',ex_h2:'Se vive como un logro',
 ex_p:'Mantén pulsado y desliza para enviar. Es la app real: pruébala',
 ex_1:'Retención',ex_1p:'Un pago que se celebra se recuerda',
 ex_2:'Trademark',ex_2p:'«Royi me!» · «Te mando un Royi»: el pago se convierte en un gesto propio',
-ex_3:'Progreso',ex_3p:'Cada pago verificado te hace avanzar, y se nota',
+ex_3:'Progreso',ex_3p:'Cada pago verificado sube tu nivel y desbloquea nuevas prendas para tu Royi',
 ex_again:'Repetir',
 
 rl_k:'Infraestructura',rl_h:'Conectamos Latinoamérica con Estados Unidos y Europa',
@@ -954,10 +961,10 @@ hz_traits:['Equipos que cambian en cada proyecto','Colaboradores en varios país
 hz_r:['Música','Cine y audiovisual','Publicidad y fotografía','Moda y diseño','Eventos y creadores'],
 
 vr_k:'Track record',vr_h:'Un historial profesional, certificado',
-vr_p:'Por primera vez, el trabajo creativo deja una trayectoria que se puede demostrar, como una nómina para quien no la tiene',
-vr_1:'Profesionalizar el sector',vr_1p:'Cada cobro, cada cliente y cada factura forman una carrera que se puede enseñar',
-vr_2:'Validar el trabajo',vr_2p:'Royi da fe de lo que has hecho: quién confió en ti y te pagó',
-vr_3:'Abrir puertas',vr_3p:'Bancos, financiadores y nuevos clientes pueden confiar en tu trayectoria',
+vr_p:'Por primera vez, el trabajo creativo deja una trayectoria que se puede demostrar',
+vr_1:'Profesionalizar el sector',vr_1p:'Cada cobro, cliente y factura queda registrado y construye una trayectoria profesional',
+vr_2:'Trazabilidad garantizada',vr_2p:'Royi certifica el origen, el importe y la fecha de cada pago',
+vr_3:'Un track record propio',vr_3p:'Una trayectoria verificable que respalda al creativo ante clientes y socios',
 vr_c:['Historial verificado','Identidad verificada','Meses con ingresos','Con factura','Cómo se verificó','Pagado en Royi','Sociedades y sellos','Transferencias','Auténtico · emitido por Royi','Compartido con un financiador · caduca en 30 días'],
 
 rm_k:'Hoja de ruta',rm_h:'Dónde empezamos y adónde vamos',rm_here:'Estamos aquí',
@@ -1041,7 +1048,7 @@ ex_k:'The experience',ex_h1:'Every payment',ex_h2:'Feels like a win',
 ex_p:'Press, hold and swipe up to send. This is the real app: try it',
 ex_1:'Retention',ex_1p:'A payment you celebrate is one you remember',
 ex_2:'Trademark',ex_2p:'“Royi me!” · “I’ll send you a Royi”: paying becomes a gesture of its own',
-ex_3:'Progress',ex_3p:'Every verified payment moves you forward, and you can feel it',
+ex_3:'Progress',ex_3p:'Every verified payment raises your level and unlocks new looks for your Royi',
 ex_again:'Again',
 
 rl_k:'Infrastructure',rl_h:'We connect Latin America with the US and Europe',
@@ -1091,10 +1098,10 @@ hz_traits:['Teams that change with every project','Collaborators in several coun
 hz_r:['Music','Film and video','Advertising and photography','Fashion and design','Events and creators'],
 
 vr_k:'Track record',vr_h:'A professional track record, certified',
-vr_p:'For the first time, creative work leaves a career you can prove, like a payslip for people who never get one',
-vr_1:'A more professional industry',vr_1p:'Every payment, client and invoice adds up to a career you can show',
-vr_2:'Work that is validated',vr_2p:'Royi vouches for what you’ve done: who trusted you and paid you',
-vr_3:'Doors that open',vr_3p:'Banks, financiers and new clients can rely on your track record',
+vr_p:'For the first time, creative work leaves a career that can be proven',
+vr_1:'A more professional industry',vr_1p:'Every payment, client and invoice is recorded and builds a professional career',
+vr_2:'Guaranteed traceability',vr_2p:'Royi certifies the source, amount and date of every payment',
+vr_3:'A track record of their own',vr_3p:'A verifiable career that backs the creative with clients and partners',
 vr_c:['Verified record','Identity verified','Months with income','With an invoice','How it was verified','Paid on Royi','Societies and labels','Transfers','Authentic · issued by Royi','Shared with a financier · expires in 30 days'],
 
 rm_k:'Roadmap',rm_h:'Where we start and where we’re going',rm_here:'We are here',
@@ -1281,7 +1288,9 @@ function buildMoat(){document.getElementById('moat').innerHTML=t('moat').map((m,
 /* rings + next */
 function buildRings(){const R=[150,290,430,570,710];document.getElementById('rings').innerHTML=t('hz_r').map((n,i)=>`<div class="rg c${i}" style="width:${R[i]}px;height:${R[i]}px;--d:${.3+i*.15}"><span>${n}</span></div>`).join('');
   document.getElementById('hzTraits').innerHTML=t('hz_traits').map((x,i)=>`<div class="r" style="--d:${.5+i*.1}"><i>✓</i>${x}</div>`).join('')}
-function buildRoad(){document.getElementById('roadSteps').innerHTML=t('rm').map((r,i)=>`<div class="st5 r${i===0?' now':''}" style="--d:${.5+i*.18}"><div class="dot"></div>${i===0?`<span class="here">${t('rm_here')}</span>`:''}<div class="cd"><div class="n">0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('')}
+function lightRoad(el){document.querySelectorAll('#road .st5').forEach(x=>x.classList.toggle('lit',x===el&&!el.classList.contains('lit')))}
+function buildRoad(){document.getElementById('roadSteps').innerHTML=t('rm').map((r,i)=>`<div class="st5 r${i===0?' now':''}" role="button" tabindex="0" style="--d:${.5+i*.18}"><div class="dot"></div>${i===0?`<span class="here">${t('rm_here')}</span>`:''}<div class="cd"><div class="n">0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('')}
+  document.querySelectorAll('#road .st5').forEach(el=>{el.onclick=e=>{e.stopPropagation();lightRoad(el)};el.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();lightRoad(el)}}})
 const sty=document.createElement('style');sty.textContent='@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}} #rings .rg:not(.c0){animation:spin 120s linear infinite} #rings .rg:not(.c0) span{animation:spin 120s linear infinite reverse}';document.head.appendChild(sty);
 function buildEnd(){document.getElementById('endChk').innerHTML=t('end_chk').map(x=>`<span>${x}</span>`).join('')}
 
@@ -1328,7 +1337,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&/Arrow/.test(e.key
   else if(e.key==='Home')go(0,-1);else if(e.key==='End')go(slides.length-1,1);
   else if(e.key==='f'||e.key==='F')fs();else if(e.key==='Escape')closeIdx();});
 let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){dx<0?next():prev()}},{passive:true});
-document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('button,a,input,iframe,.phone,.browser,#song,#net,#maze,.tabs,.seg,#index,#ui,#nav')||idxEl.classList.contains('open'))return;const r=document.getElementById('stage').getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prev():next();hideHint()});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('button,a,input,iframe,.phone,.browser,#song,#net,#maze,.tabs,.seg,#index,#ui,#nav,#road .st5')||idxEl.classList.contains('open'))return;const r=document.getElementById('stage').getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prev():next();hideHint()});
 document.getElementById('nextBtn').onclick=()=>{next();hideHint()};document.getElementById('prevBtn').onclick=prev;
 function fs(){const d=document;if(!d.fullscreenElement){(d.documentElement.requestFullscreen||d.documentElement.webkitRequestFullscreen||function(){}).call(d.documentElement)}else{(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}
 document.getElementById('fsBtn').onclick=fs;
