@@ -1,8 +1,9 @@
 # Product direction
 
-## Financing: loans against catalog and payment history, not advances
+## Financing: advances, and the idea of loans against catalog and payment history
 
-Royi will not offer advances. Royi will lend money backed by:
+Status: open. Royalty advances (the current preview) remain a valid model. On Dec 7, 2026 a second idea came up: lend
+money backed by:
 
 1. **The catalog**: the works a creative owns or co-owns and the royalties they generate (society distributions,
    distributor payouts, splits received through Royi).
@@ -18,4 +19,4 @@ What this means for the product now:
   digital performance, performer rights), territory and usage period. See `src/domain/societies.ts`.
 - Metrics show income by society and right, the wait between period end and payment, and verified work payments.
 - Statements export cleanly for an accountant (`src/domain/statement.ts`, StatementExport).
-- Copy never says "advance". When financing appears, it is "Borrow against your catalog".
+- Keep copy neutral between the two until one is chosen.
