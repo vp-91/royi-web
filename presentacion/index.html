@@ -368,7 +368,13 @@ html[lang=en] #s-cover h1{font-size:128px}
 #net .coin{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px rgba(255,128,70,.18);pointer-events:none;opacity:0}
 #net .hold{position:absolute;left:330px;top:350px;transform:translate(-50%,-50%);width:156px;padding:14px 16px;border-radius:18px;background:var(--paper);box-shadow:0 0 0 1px rgba(27,20,36,.1),0 20px 34px -26px rgba(27,20,36,.55);font-size:17px;font-weight:700;text-align:center;z-index:2}
 #net .hold small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
-#net .teamlbl{position:absolute;left:780px;top:4px;color:var(--mute)}
+#net .teamlbl{position:absolute;left:780px;top:4px;color:var(--mute);white-space:nowrap}
+#net.goal .teamlbl{left:auto;right:0;text-align:right}
+#net .hub{transition:left .7s var(--out)}
+#net.goal .hub{left:330px}
+#netMode{position:absolute;left:1160px;top:140px}
+#s-conn .netgoal{position:absolute;left:1000px;right:72px;bottom:60px;margin:0;font-size:17px;line-height:1.45;color:var(--mute);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+#s-conn .netgoal.show{opacity:1;transform:none}
 
 /* 13 competition */
 #mtx{position:absolute;left:72px;width:1456px;top:392px;border-collapse:separate;border-spacing:0}
@@ -668,8 +674,8 @@ html[lang=en] #s-cover h1{font-size:128px}
 </section>
 
 <!-- 10 EXPERIENCE -->
-<section class="slide dark" id="s-exp">
-  <div class="glow"></div>
+<section class="slide light" id="s-exp">
+  <div class="blob"></div>
   <div class="left">
     <div class="k r" data-t="ex_k"></div>
     <h2><span class="ln"><span data-t="ex_h1"></span></span><span class="ln"><span class="gt" style="--d:.1" data-t="ex_h2"></span></span></h2>
@@ -708,6 +714,8 @@ html[lang=en] #s-cover h1{font-size:128px}
     </div>
   </div>
   <div id="net" class="r" style="--d:.2"><svg viewBox="0 0 880 700"></svg><div class="hub"><img src="a/royi-mark.svg" alt=""></div></div>
+  <div class="thm r" id="netMode" style="--d:.5"><div class="seg"><button class="on" data-v="now" data-t="cn_now"></button><button data-v="goal" data-t="cn_goal"></button></div></div>
+  <p class="netgoal" id="netGoal" data-t="cn_goal_p"></p>
 </section>
 
 <!-- 13 COMPETITION -->
@@ -873,7 +881,7 @@ hit_concl:'Por eso Royi entra por el dinero y mantiene la comunidad',
 sol_k:'La solución',sol_h:'Una sola app para los pagos y la gestión de los creativos',
 sol_a:'Cobra y paga',sol_ap:'En segundos, a cualquier persona y en cualquier país',
 sol_b:'Reparte',sol_bp:'Cada ingreso se divide solo, según los porcentajes acordados',
-sol_c:'Ordena',sol_cp:'Cada pago y cada gasto quedan en su proyecto',sol_d:'Vigila',sol_dp:'Royi avisa si falta un cobro o un reparto no cuadra',
+sol_c:'Gestiona',sol_cp:'Cada pago y cada gasto quedan en su proyecto',sol_d:'Te asesora',sol_dp:'Tu Royi te asiste: revisa tus cobros y te avisa de lo que importa',
 sol_tour:'La app, hoy',tour_l:'Claro',tour_d:'Oscuro',
 tour_tabs:[['home','Inicio','<b>Todo de un vistazo.</b> Saldo, pagos pendientes y lo que te deben'],['projects','Proyectos','<b>Lo que cuesta de verdad un disco.</b> Personas, gastos y pagos en una vista'],['royalties','Royalties','<b>El reparto se define una vez.</b> Después, cada liquidación se paga sola'],['directory','Directorio','<b>A quién contratar.</b> Perfiles ordenados por pagos verificados'],['membership','Planes','<b>Gratis para empezar.</b> De pago para crecer']],
 
@@ -881,13 +889,13 @@ biz_k:'Para empresas',biz_h:'Paga a todo tu equipo de una vez',
 biz_p:'Para sellos, productoras, agencias y mánagers que pagan a decenas de personas cada mes',
 biz_1:'Pagos en lote',biz_1p:'Uno o miles, en un solo paso',
 biz_2:'Coste real por proyecto',biz_2p:'Cada pago queda asignado a su proyecto',
-biz_3:'Control total',biz_3p:'Aprobaciones, trazabilidad y Royi avisando de pagos atascados o repartos mal pagados',
+biz_3:'Control total',biz_3p:'Aprobaciones, trazabilidad y un Royi que asiste al equipo en cada pago',
 biz_tabs:[['business','Resumen'],['payouts','Pagos en lote'],['projects','Proyectos'],['royalties','Royalties'],['reports','Métricas']],
 
 br_k:'Marca',br_h:'Un banco con la estética de su público',
 br_p:'Una personalidad propia que nos diferencia, sin perder la seriedad de un banco',
 br_1:'Serio con el dinero',br_1p:'Saldos y pagos limpios, sin adornos',
-br_3:'Royi, la mascota',br_3p:'Un sistema de progreso: cada pago verificado desbloquea prendas y da identidad al perfil',
+br_3:'Royi, tu asistente',br_3p:'Más que una mascota: te asiste, te asesora y crece contigo con cada pago verificado',
 br_4:'Opcional',br_4p:'Cada usuario elige su experiencia: Studio, con Royi, o Essential, más sobria',
 br_c1:'Símbolo: sonido y balance',br_k1:'Tinta',br_k2:'Hueso',br_bal:'Disponible en USD',br_c3:'El dinero, sin ruido',
 br_cl:'Cuantos más pagos verificados, más prendas desbloquea tu Royi',br_c4:'Pagos verificados',
@@ -895,8 +903,8 @@ br_cl:'Cuantos más pagos verificados, más prendas desbloquea tu Royi',br_c4:'P
 ex_k:'La experiencia',ex_h1:'Cada pago',ex_h2:'Se vive como un logro',
 ex_p:'Mantén pulsado y desliza para enviar. Es la app real: pruébala',
 ex_1:'Retención',ex_1p:'Un pago que se celebra se recuerda',
-ex_2:'Marca',ex_2p:'Un gesto propio que se reconoce',
-ex_3:'Seguridad',ex_3p:'Evita envíos por error',
+ex_2:'Trademark',ex_2p:'«Royi me!» · «Te mando un Royi»: el pago se convierte en un gesto propio',
+ex_3:'Progreso',ex_3p:'Cada pago verificado te hace avanzar, y se nota',
 ex_again:'Repetir',
 
 rl_k:'Infraestructura',rl_h:'Conectamos Latinoamérica con Estados Unidos y Europa',
@@ -910,7 +918,7 @@ cn_1:'Cobro',cn_1p:'La distribuidora o la sociedad paga, como siempre',
 cn_2:'Conexión',cn_2p:'Royi recibe la liquidación, de forma automática o con un archivo',
 cn_3:'Reparto',cn_3p:'Cada persona cobra su parte en segundos',
 cn_nodes:[['Distribuidoras','Streaming y tiendas'],['Sociedades de gestión','Derechos de autor'],['Sellos','Másters'],['Editoriales','Edición']],
-cn_holder:'Artista o sello',cn_holder2:'Recibe el pago',cn_team:'Equipo',
+cn_now:'Hoy',cn_goal:'Objetivo',cn_team_goal:'Artista, sello y equipo',cn_goal_p:'Objetivo: conectados directamente con distribuidoras y sociedades. Royi recibe el dinero en origen y lo reparte a todos, artista incluido',cn_holder:'Artista o sello',cn_holder2:'Recibe el pago',cn_team:'Equipo',
 
 cm_k:'Competencia',cm_h1:'Otros pagan o reparten',cm_h2:'Royi hace las dos cosas',
 cm_rows:['Reparto por porcentajes','Obras con sus participantes','Gasto por proyecto','Pagos masivos'],
@@ -945,11 +953,11 @@ hz_p:'Si funciona con los repartos de una canción, funciona en cualquier indust
 hz_traits:['Equipos que cambian en cada proyecto','Colaboradores en varios países','Ingresos irregulares'],
 hz_r:['Música','Cine y audiovisual','Publicidad y fotografía','Moda y diseño','Eventos y creadores'],
 
-vr_k:'Historial verificable',vr_h:'Cada cobro construye un historial',
-vr_p:'Lo que hoy un creativo no puede demostrar, Royi lo certifica: qué cobró, de quién y por qué vía',
-vr_1:'Hechos, no puntuaciones',vr_1p:'Royi certifica pagos reales. No puntúa a nadie ni promete ingresos futuros',
-vr_2:'Comprobable al instante',vr_2p:'Un enlace o un QR muestra la copia de Royi. Un documento editado no pasa',
-vr_3:'El creativo decide',vr_3p:'Fechas, detalle y con quién lo comparte, con enlaces que caducan',
+vr_k:'Track record',vr_h:'Un historial profesional, certificado',
+vr_p:'Por primera vez, el trabajo creativo deja una trayectoria que se puede demostrar, como una nómina para quien no la tiene',
+vr_1:'Profesionalizar el sector',vr_1p:'Cada cobro, cada cliente y cada factura forman una carrera que se puede enseñar',
+vr_2:'Validar el trabajo',vr_2p:'Royi da fe de lo que has hecho: quién confió en ti y te pagó',
+vr_3:'Abrir puertas',vr_3p:'Bancos, financiadores y nuevos clientes pueden confiar en tu trayectoria',
 vr_c:['Historial verificado','Identidad verificada','Meses con ingresos','Con factura','Cómo se verificó','Pagado en Royi','Sociedades y sellos','Transferencias','Auténtico · emitido por Royi','Compartido con un financiador · caduca en 30 días'],
 
 rm_k:'Hoja de ruta',rm_h:'Dónde empezamos y adónde vamos',rm_here:'Estamos aquí',
@@ -1010,7 +1018,7 @@ hit_concl:'That’s why Royi comes in through money and keeps the community',
 sol_k:'The solution',sol_h:'One app for creatives’ payments and money management',
 sol_a:'Get paid and pay',sol_ap:'In seconds, to anyone, in any country',
 sol_b:'Split',sol_bp:'Every payment divides itself by the agreed percentages',
-sol_c:'Keep track',sol_cp:'Every payment and expense sits in its project',sol_d:'Watch',sol_dp:'Royi flags a missing payment or a split that doesn’t add up',
+sol_c:'Manage',sol_cp:'Every payment and expense sits in its project',sol_d:'Advises you',sol_dp:'Your Royi assists you: it reviews your income and tells you what matters',
 sol_tour:'The app today',tour_l:'Light',tour_d:'Dark',
 tour_tabs:[['home','Home','<b>Everything at a glance.</b> Balance, pending payments and what you’re owed'],['projects','Projects','<b>What a record really costs.</b> People, expenses and payments in one view'],['royalties','Royalties','<b>Set the split once.</b> Every statement then pays itself'],['directory','Directory','<b>Who to hire.</b> Profiles ranked by verified payments'],['membership','Plans','<b>Free to start.</b> Paid to grow']],
 
@@ -1018,22 +1026,22 @@ biz_k:'For companies',biz_h:'Pay your whole team at once',
 biz_p:'For labels, production companies, agencies and managers who pay dozens of people every month',
 biz_1:'Batch payments',biz_1p:'One or thousands, in a single step',
 biz_2:'Real cost per project',biz_2p:'Every payment lands in its project',
-biz_3:'Full control',biz_3p:'Approvals, a trail for every payment, and Royi flagging stuck payouts or splits paid wrong',
+biz_3:'Full control',biz_3p:'Approvals, a trail for every payment, and a Royi that assists the team on each one',
 biz_tabs:[['business','Overview'],['payouts','Batch payments'],['projects','Projects'],['royalties','Royalties'],['reports','Metrics']],
 
 br_k:'Brand',br_h:'A bank that looks like its audience',
 br_p:'A personality of its own that sets us apart, without losing the seriousness of a bank',
 br_1:'Serious about money',br_1p:'Clean balances and payments, no decoration',
-br_3:'Royi, the mascot',br_3p:'A progress system: every verified payment unlocks clothes and gives the profile an identity',
+br_3:'Royi, your assistant',br_3p:'More than a mascot: it assists you, advises you and grows with every verified payment',
 br_4:'Optional',br_4p:'Each user picks an experience: Studio, with Royi, or Essential, plainer',
 br_c1:'Mark: sound and balance',br_k1:'Ink',br_k2:'Bone',br_bal:'Available in USD',br_c3:'Money, without noise',
 br_cl:'The more verified payments, the more clothes your Royi unlocks',br_c4:'Verified payments',
 
 ex_k:'The experience',ex_h1:'Every payment',ex_h2:'Feels like a win',
 ex_p:'Press, hold and swipe up to send. This is the real app: try it',
-ex_1:'Retention',ex_1p:'A celebrated payment is a remembered one',
-ex_2:'Brand',ex_2p:'A gesture of our own that people recognise',
-ex_3:'Safety',ex_3p:'No sending by mistake',
+ex_1:'Retention',ex_1p:'A payment you celebrate is one you remember',
+ex_2:'Trademark',ex_2p:'“Royi me!” · “I’ll send you a Royi”: paying becomes a gesture of its own',
+ex_3:'Progress',ex_3p:'Every verified payment moves you forward, and you can feel it',
 ex_again:'Again',
 
 rl_k:'Infrastructure',rl_h:'We connect Latin America with the US and Europe',
@@ -1047,7 +1055,7 @@ cn_1:'Payment',cn_1p:'The distributor or society pays, as always',
 cn_2:'Connection',cn_2p:'Royi receives the statement, automatically or as a file',
 cn_3:'Split',cn_3p:'Everyone gets their share in seconds',
 cn_nodes:[['Distributors','Streaming and stores'],['Collecting societies','Authors’ rights'],['Labels','Masters'],['Publishers','Publishing']],
-cn_holder:'Artist or label',cn_holder2:'Receives the payment',cn_team:'Team',
+cn_now:'Today',cn_goal:'Goal',cn_team_goal:'Artist, label and team',cn_goal_p:'Goal: connected directly to distributors and societies. Royi receives the money at the source and splits it to everyone, artist included',cn_holder:'Artist or label',cn_holder2:'Receives the payment',cn_team:'Team',
 
 cm_k:'Competition',cm_h1:'Others pay or split',cm_h2:'Royi does both',
 cm_rows:['Percentage splits','Works with their contributors','Spend by project','Mass payouts'],
@@ -1082,11 +1090,11 @@ hz_p:'If it works for a song’s splits, it works for any creative industry',
 hz_traits:['Teams that change with every project','Collaborators in several countries','Irregular income'],
 hz_r:['Music','Film and video','Advertising and photography','Fashion and design','Events and creators'],
 
-vr_k:'Verified record',vr_h:'Every payment builds a record',
-vr_p:'What a creative can’t prove today, Royi certifies: what they were paid, by whom and how',
-vr_1:'Facts, not scores',vr_1p:'Royi certifies real payments. It doesn’t score anyone or promise future income',
-vr_2:'Checked in seconds',vr_2p:'A link or a QR shows Royi’s own copy. An edited document doesn’t pass',
-vr_3:'The creative decides',vr_3p:'Dates, detail and who sees it, with links that expire',
+vr_k:'Track record',vr_h:'A professional track record, certified',
+vr_p:'For the first time, creative work leaves a career you can prove, like a payslip for people who never get one',
+vr_1:'A more professional industry',vr_1p:'Every payment, client and invoice adds up to a career you can show',
+vr_2:'Work that is validated',vr_2p:'Royi vouches for what you’ve done: who trusted you and paid you',
+vr_3:'Doors that open',vr_3p:'Banks, financiers and new clients can rely on your track record',
 vr_c:['Verified record','Identity verified','Months with income','With an invoice','How it was verified','Paid on Royi','Societies and labels','Transfers','Authentic · issued by Royi','Shared with a financier · expires in 30 days'],
 
 rm_k:'Roadmap',rm_h:'Where we start and where we’re going',rm_here:'We are here',
@@ -1238,12 +1246,17 @@ function buildLanes(){document.getElementById('lanes').innerHTML=t('sp_lanes').m
 /* net */
 let netRAF=0;
 const NP=[[100,170],[100,290],[100,410],[100,530]],AV=[['p3',800,90],['p12',830,200],['p5',800,310],['p9',830,420],['p14',800,530],['p18',830,640]];
-function buildNet(){const net=document.getElementById('net');net.querySelectorAll('.n,.av,.coin,.hold,.teamlbl').forEach(e=>e.remove());const svg=net.querySelector('svg');let h='';
-  t('cn_nodes').forEach((n,i)=>{const d=document.createElement('div');d.className='n';d.innerHTML=`${n[0]}<small>${n[1]}</small>`;d.style.left=NP[i][0]+'px';d.style.top=NP[i][1]+'px';net.appendChild(d);h+=`<path class="up" d="M${NP[i][0]+85} ${NP[i][1]} C 200 ${NP[i][1]}, 200 350, 255 350"/>`});
-  const hd=document.createElement('div');hd.className='hold';hd.innerHTML=`${t('cn_holder')}<small>${t('cn_holder2')}</small>`;net.appendChild(hd);h+=`<path class="mid" d="M405 350 L 445 350"/>`;
-  AV.forEach(([p,x,y])=>{const im=document.createElement('img');im.className='av';im.src=`a/${p}.jpg`;im.alt='';im.style.left=x+'px';im.style.top=y+'px';net.appendChild(im);h+=`<path d="M615 350 C 700 350, ${x-110} ${y}, ${x-30} ${y}"/>`});
-  const tl=document.createElement('div');tl.className='teamlbl lbl';tl.textContent=t('cn_team');net.appendChild(tl);
-  svg.innerHTML=h;for(let i=0;i<10;i++){const c=document.createElement('i');c.className='coin';net.appendChild(c)}}
+let netGoal=false;
+function buildNet(){const net=document.getElementById('net');net.classList.toggle('goal',netGoal);net.querySelectorAll('.n,.av,.coin,.hold,.teamlbl').forEach(e=>e.remove());const svg=net.querySelector('svg');let h='';
+  // Today: sources pay the artist or label, who receives it in Royi, and Royi splits it. Goal: Royi is connected to the sources and receives it first.
+  const hubX=netGoal?330:530,inX=hubX-85,outX=hubX+85;
+  t('cn_nodes').forEach((n,i)=>{const d=document.createElement('div');d.className='n';d.innerHTML=`${n[0]}<small>${n[1]}</small>`;d.style.left=NP[i][0]+'px';d.style.top=NP[i][1]+'px';net.appendChild(d);h+=`<path class="up" d="M${NP[i][0]+85} ${NP[i][1]} C 200 ${NP[i][1]}, 200 350, ${netGoal?inX:255} 350"/>`});
+  if(!netGoal){const hd=document.createElement('div');hd.className='hold';hd.innerHTML=`${t('cn_holder')}<small>${t('cn_holder2')}</small>`;net.appendChild(hd);h+=`<path class="mid" d="M405 350 L 445 350"/>`}
+  AV.forEach(([p,x,y])=>{const im=document.createElement('img');im.className='av';im.src=`a/${p}.jpg`;im.alt='';im.style.left=x+'px';im.style.top=y+'px';net.appendChild(im);h+=`<path d="M${outX} 350 C ${outX+85} 350, ${x-110} ${y}, ${x-30} ${y}"/>`});
+  const tl=document.createElement('div');tl.className='teamlbl lbl';tl.textContent=netGoal?t('cn_team_goal'):t('cn_team');net.appendChild(tl);
+  svg.innerHTML=h;for(let i=0;i<10;i++){const c=document.createElement('i');c.className='coin';net.appendChild(c)}
+  document.getElementById('netGoal').classList.toggle('show',netGoal)}
+document.querySelectorAll('#netMode button').forEach(b=>b.onclick=e=>{e.stopPropagation();netGoal=b.dataset.v==='goal';document.querySelectorAll('#netMode button').forEach(x=>x.classList.toggle('on',x===b));buildNet();runNet()});
 function runNet(){cancelAnimationFrame(netRAF);const net=document.getElementById('net'),paths=[...net.querySelectorAll('path')],coins=[...net.querySelectorAll('.coin')];const t0=performance.now();
   const up=paths.filter(p=>p.classList.contains('up')),dn=paths.filter(p=>!p.classList.contains('up')&&!p.classList.contains('mid'));
   const step=now=>{if(slides[idx].id!=='s-conn')return;const T=(now-t0)/1000;coins.forEach((c,i)=>{const ph=(T*.38+i*.1)%1;let p,u;if(ph<.45){p=up[i%up.length];u=ph/.45}else if(ph<.55){c.style.opacity=0;return}else{p=dn[i%dn.length];u=(ph-.55)/.45}
@@ -1284,7 +1297,7 @@ let gRAF=0;
 function runGrow(){cancelAnimationFrame(gRAF);const cv=document.querySelector('#grow canvas'),x=cv.getContext('2d'),W=cv.width,H=cv.height;const nodes=[],edges=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const t0=performance.now();const add=(px,py,kind,now)=>{const a=rnd()*Math.PI*2,r=50+rnd()*120;const n={x:Math.max(40,Math.min(W-40,px+Math.cos(a)*r)),y:Math.max(40,Math.min(H-80,py+Math.sin(a)*r)),k:kind,b:now};nodes.push(n);return n};
   const hubs=[[W*.2,H*.35],[W*.52,H*.58],[W*.82,H*.32]].map(([a,b])=>({x:a,y:b,k:2,b:t0}));nodes.push(...hubs);let last=0;
-  const step=now=>{if(slides[idx].id!=='s-gtm')return;if(now-last>80&&nodes.length<260){last=now;const src=nodes.length<45?hubs[Math.floor(rnd()*3)]:nodes[3+Math.floor(rnd()*(nodes.length-3))];const n=add(src.x,src.y,src.k===2?1:0,now);edges.push([src,n,now,src.k===2?0:1]);
+  const step=now=>{if(slides[idx].id!=='s-gtm')return;if(now-last>58&&nodes.length<260){last=now;const src=nodes.length<45?hubs[Math.floor(rnd()*3)]:nodes[3+Math.floor(rnd()*(nodes.length-3))];const n=add(src.x,src.y,src.k===2?1:0,now);edges.push([src,n,now,src.k===2?0:1]);
       if(nodes.length>60&&rnd()<.35){const o=nodes[3+Math.floor(rnd()*(nodes.length-3))];if(o!==n)edges.push([n,o,now,1])}}
     x.clearRect(0,0,W,H);
     for(const [a,b,s0,k] of edges){const p=Math.max(0,Math.min(1,(now-s0)/500));x.strokeStyle=k?'rgba(181,101,160,.35)':'rgba(27,20,36,.14)';x.lineWidth=2;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(a.x+(b.x-a.x)*p,a.y+(b.y-a.y)*p);x.stroke()}
