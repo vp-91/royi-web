@@ -43,3 +43,19 @@ What this means for the product now:
 - Royi points things out and explains; it does not give binding legal or financial advice. Anything it flags links to
   the evidence (the statement line, the split, the clause), and serious issues suggest talking to a professional.
 - The voice is the mascot's: short, friendly, concrete ("SGAE paid Q2 for Brisa in Spain but not in Mexico").
+
+
+## Royi's world (preview, Dec 8, 2026)
+
+Tapping your Royi opens its world: a floating pixel island (day or night with the app theme) where Royi lives, with the
+advisor around it. Only in the default look; Essential or animations off show the plain version (RoyiGlass).
+
+- **The world grows with your level.** New: a bare island. Active: grass, flowers, the waterfall. Pro: islets appear
+  around it (the tree, the cottage). Icon: the city and the night glow. Each level unlocks pieces you can place or hide,
+  like the wardrobe does for clothes. Nothing is for sale: you earn it by paying and getting paid on Royi.
+- **Profiles are islands.** Opening someone's profile visits their Royi's island, their agent ("Ask Royi"). Islands come
+  as a set per discipline (music, photo, film, design…) personalised with the person's Royi, colours and highlights;
+  no hand-made world per user.
+- Art is generated in layers (sky plate, island cut-out, water mask) so the island can float on its own and water can
+  run only where it is painted. Originals live in the Magnific project; the app uses compressed copies in
+  `public/royi-world/`.
