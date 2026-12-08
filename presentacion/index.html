@@ -261,7 +261,8 @@ html[lang=en] #s-cover h1{font-size:128px}
 /* 07 solution */
 #s-sol .left{width:600px}
 #s-sol h2{font-size:64px}
-#s-sol .pts{margin-top:30px}
+#s-sol .pts{margin-top:22px}
+#s-sol .pts>div{padding:13px 0}
 #s-sol .phone{left:730px;top:112px}
 #s-sol .right{position:absolute;left:1160px;top:150px;width:368px}
 #s-sol .tabs{display:flex;flex-direction:column;gap:9px}
@@ -441,6 +442,32 @@ html[lang=en] #s-cover h1{font-size:128px}
 #moat h3{font-size:29px;font-weight:700;letter-spacing:-.03em;margin:0 0 10px}
 #moat p{font-size:19px;line-height:1.45;opacity:.72}
 
+/* verified record */
+#s-rec .left{width:640px}
+#s-rec h2{font-size:68px}
+#s-rec .sub{max-width:600px;font-size:22px}
+#s-rec .pts{margin-top:18px}
+#s-rec .pts>div{padding:13px 0}
+#s-rec .pts>div{border-top-color:rgba(255,255,255,.12)}
+#cert{position:absolute;left:840px;top:230px;width:688px;padding:34px 36px;border-radius:30px;background:#FFFDF9;color:#1B1424;box-shadow:0 40px 90px -30px rgba(0,0,0,.7);transform:rotate(-1.2deg)}
+#cert .c-ok{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:22px}
+#cert .c-ok i{width:36px;height:36px;border-radius:50%;background:#12A26B;display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px}
+#cert .c-who{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:18px;background:#F4EEE6;margin-bottom:18px}
+#cert .c-who b{display:block;font-size:24px;letter-spacing:-.02em}
+#cert .c-who span{font-size:15px;color:#0B8A5F;font-weight:600}
+#cert .c-who em{font-style:normal;font-size:14px;font-weight:600;color:#9A6B1E;background:#F1E6D2;padding:5px 12px;border-radius:999px}
+#cert .c-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+#cert .c-row div{padding:14px 16px;border-radius:14px;background:#F8F3EC}
+#cert .c-row small{display:block;font-size:14px;color:#6F6379}
+#cert .c-row strong{font-size:26px;letter-spacing:-.03em}
+#cert h4{margin:0 0 10px;font-size:15px;color:#6F6379;font-weight:600}
+#cert .c-bar{display:flex;gap:4px;height:12px;border-radius:999px;overflow:hidden;margin-bottom:12px}
+#cert .c-bar i{display:block}
+#cert .c-lg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
+#cert .c-lg span{display:inline-flex;align-items:center;gap:8px}
+#cert .c-lg span::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c)}
+#cert .c-ft{margin-top:20px;padding-top:14px;border-top:1px solid #EADFD2;font-size:14px;color:#6F6379}
+
 /* 18 horizon */
 #s-hz .left{width:760px;top:190px;z-index:3}
 #s-hz h2{font-size:76px}
@@ -574,6 +601,7 @@ html[lang=en] #s-cover h1{font-size:128px}
       <div class="r" style="--d:.35"><b data-t="sol_a"></b><span data-t="sol_ap"></span></div>
       <div class="r" style="--d:.45"><b data-t="sol_b"></b><span data-t="sol_bp"></span></div>
       <div class="r" style="--d:.55"><b data-t="sol_c"></b><span data-t="sol_cp"></span></div>
+      <div class="r" style="--d:.65"><b data-t="sol_d"></b><span data-t="sol_dp"></span></div>
     </div>
   </div>
   <div class="phone r" style="--d:.2"><div class="isl"></div><div class="scr" id="tourScr"></div></div>
@@ -748,6 +776,22 @@ html[lang=en] #s-cover h1{font-size:128px}
   <div id="rings"></div>
 </section>
 
+<!-- VERIFIED RECORD -->
+<section class="slide dark" id="s-rec">
+  <div class="glow b"></div>
+  <div class="left">
+    <div class="k r" data-t="vr_k"></div>
+    <h2><span class="ln"><span data-t="vr_h"></span></span></h2>
+    <p class="sub r" style="--d:.25" data-t="vr_p"></p>
+    <div class="pts">
+      <div class="r" style="--d:.35"><b data-t="vr_1"></b><span data-t="vr_1p"></span></div>
+      <div class="r" style="--d:.45"><b data-t="vr_2"></b><span data-t="vr_2p"></span></div>
+      <div class="r" style="--d:.55"><b data-t="vr_3"></b><span data-t="vr_3p"></span></div>
+    </div>
+  </div>
+  <div id="cert" class="r" style="--d:.3"></div>
+</section>
+
 <!-- 19 ROADMAP -->
 <section class="slide light" id="s-road">
   <div class="blob"></div>
@@ -829,7 +873,7 @@ hit_concl:'Por eso Royi entra por el dinero y mantiene la comunidad',
 sol_k:'La solución',sol_h:'Una sola app para los pagos y la gestión de los creativos',
 sol_a:'Cobra y paga',sol_ap:'En segundos, a cualquier persona y en cualquier país',
 sol_b:'Reparte',sol_bp:'Cada ingreso se divide solo, según los porcentajes acordados',
-sol_c:'Ordena',sol_cp:'Cada pago y cada gasto quedan en su proyecto',
+sol_c:'Ordena',sol_cp:'Cada pago y cada gasto quedan en su proyecto',sol_d:'Vigila',sol_dp:'Royi avisa si falta un cobro o un reparto no cuadra',
 sol_tour:'La app, hoy',tour_l:'Claro',tour_d:'Oscuro',
 tour_tabs:[['home','Inicio','<b>Todo de un vistazo.</b> Saldo, pagos pendientes y lo que te deben'],['projects','Proyectos','<b>Lo que cuesta de verdad un disco.</b> Personas, gastos y pagos en una vista'],['royalties','Royalties','<b>El reparto se define una vez.</b> Después, cada liquidación se paga sola'],['directory','Directorio','<b>A quién contratar.</b> Perfiles ordenados por pagos verificados'],['membership','Planes','<b>Gratis para empezar.</b> De pago para crecer']],
 
@@ -837,7 +881,7 @@ biz_k:'Para empresas',biz_h:'Paga a todo tu equipo de una vez',
 biz_p:'Para sellos, productoras, agencias y mánagers que pagan a decenas de personas cada mes',
 biz_1:'Pagos en lote',biz_1p:'Uno o miles, en un solo paso',
 biz_2:'Coste real por proyecto',biz_2p:'Cada pago queda asignado a su proyecto',
-biz_3:'Control total',biz_3p:'Aprobaciones y trazabilidad de cada pago',
+biz_3:'Control total',biz_3p:'Aprobaciones, trazabilidad y Royi avisando de pagos atascados o repartos mal pagados',
 biz_tabs:[['business','Resumen'],['payouts','Pagos en lote'],['projects','Proyectos'],['royalties','Royalties'],['reports','Métricas']],
 
 br_k:'Marca',br_h:'Un banco con la estética de su público',
@@ -884,7 +928,7 @@ plans:[['Free','$0','','Para quien quiere cobrar',['Enviar y cobrar','1 proyecto
 
 gt_k:'Cómo crecemos',gt_h:'Entramos por quien paga. Crecemos por quien cobra',
 gt_1l:'Fase 1',gt_1:'Empresas que pagan a muchos creativos',gt_1p:'Sellos, productoras, agencias y mánagers. Un solo cliente trae decenas o cientos de personas',
-gt_2l:'Fase 2',gt_2:'Cada cobro abre una cuenta',gt_2p:'Quien cobra recibe el dinero en Royi y se queda con una cuenta activa, sin coste de captación',
+gt_2l:'Fase 2',gt_2:'Cada cobro abre una cuenta',gt_2p:'Quien cobra recibe el dinero en Royi y se queda con una cuenta activa, sin coste de captación. Y cada cobro suma a su historial',
 gt_3l:'Fase 3',gt_3:'Los creativos se pagan entre ellos',gt_3p:'Productores, músicos y técnicos se contratan y se pagan dentro de Royi. La red crece sola',
 gt_lg1:'Empresa',gt_lg2:'Quien cobra',gt_lg3:'Pago entre creativos',
 gt_c1:'Profesionales del sector en nuestra base, con ganadores de un Grammy',
@@ -894,19 +938,26 @@ gt_c4b:'Integraciones',gt_c4:'Distribuidoras y sociedades como canal hacia sus m
 
 mo_k:'Por qué nosotros',mo_h:'Ventaja competitiva',
 mo_p:'No existe una plataforma así para la industria creativa, hecha por gente que conoce cómo funciona por dentro',
-moat:[['01','Hecha para el sector','Repartos, royalties y proyectos de serie, no adaptados'],['02','Conocimiento de la industria','Años trabajando con artistas, sellos y productoras'],['03','35.000+ profesionales','Acceso directo a la red desde el primer día'],['04','Cuanto más se usa, más vale','Repartos, historial y reputación se quedan en Royi']],
+moat:[['01','Hecha para el sector','Repartos, royalties y proyectos de serie, no adaptados'],['02','Conocimiento de la industria','Años trabajando con artistas, sellos y productoras'],['03','35.000+ profesionales','Acceso directo a la red desde el primer día'],['04','Un historial que solo existe aquí','Cobros verificados, facturas y reputación se quedan en Royi']],
 
 hz_k:'Más allá de la música',hz_h1:'Empezamos por la música',hz_h2:'Porque es lo más difícil',
 hz_p:'Si funciona con los repartos de una canción, funciona en cualquier industria creativa',
 hz_traits:['Equipos que cambian en cada proyecto','Colaboradores en varios países','Ingresos irregulares'],
 hz_r:['Música','Cine y audiovisual','Publicidad y fotografía','Moda y diseño','Eventos y creadores'],
 
+vr_k:'Historial verificable',vr_h:'Cada cobro construye un historial',
+vr_p:'Lo que hoy un creativo no puede demostrar, Royi lo certifica: qué cobró, de quién y por qué vía',
+vr_1:'Hechos, no puntuaciones',vr_1p:'Royi certifica pagos reales. No puntúa a nadie ni promete ingresos futuros',
+vr_2:'Comprobable al instante',vr_2p:'Un enlace o un QR muestra la copia de Royi. Un documento editado no pasa',
+vr_3:'El creativo decide',vr_3p:'Fechas, detalle y con quién lo comparte, con enlaces que caducan',
+vr_c:['Historial verificado','Identidad verificada','Meses con ingresos','Con factura','Cómo se verificó','Pagado en Royi','Sociedades y sellos','Transferencias','Auténtico · emitido por Royi','Compartido con un financiador · caduca en 30 días'],
+
 rm_k:'Hoja de ruta',rm_h:'Dónde empezamos y adónde vamos',rm_here:'Estamos aquí',
 rm:[['Empresas pequeñas','Sellos independientes, productoras y mánagers. Pulimos el producto con uso real'],
 ['Una gran compañía','Un primer cliente grande que valida el producto y multiplica el volumen'],
 ['Tarjeta Royi','Cobrar y pagar en el súper al momento. Royi pasa a ser la cuenta del día a día'],
 ['El pago preferente del sector','Conectados con las grandes empresas, Royi centraliza todos los cobros del creativo'],
-['Productos financieros','Con un historial de cobros real, productos pensados para ingresos irregulares']],
+['Productos financieros','Adelantos y préstamos sobre el historial verificado de cada creativo, con socios financieros']],
 
 end_k:'Lo siguiente',end_h1:'Ya funciona',end_h2:'Ahora toca que se vea',
 end_p:'El producto está construido y la infraestructura, lista. El siguiente paso es llevar Royi a cada sello, productora y estudio',
@@ -959,7 +1010,7 @@ hit_concl:'That’s why Royi comes in through money and keeps the community',
 sol_k:'The solution',sol_h:'One app for creatives’ payments and money management',
 sol_a:'Get paid and pay',sol_ap:'In seconds, to anyone, in any country',
 sol_b:'Split',sol_bp:'Every payment divides itself by the agreed percentages',
-sol_c:'Keep track',sol_cp:'Every payment and expense sits in its project',
+sol_c:'Keep track',sol_cp:'Every payment and expense sits in its project',sol_d:'Watch',sol_dp:'Royi flags a missing payment or a split that doesn’t add up',
 sol_tour:'The app today',tour_l:'Light',tour_d:'Dark',
 tour_tabs:[['home','Home','<b>Everything at a glance.</b> Balance, pending payments and what you’re owed'],['projects','Projects','<b>What a record really costs.</b> People, expenses and payments in one view'],['royalties','Royalties','<b>Set the split once.</b> Every statement then pays itself'],['directory','Directory','<b>Who to hire.</b> Profiles ranked by verified payments'],['membership','Plans','<b>Free to start.</b> Paid to grow']],
 
@@ -967,7 +1018,7 @@ biz_k:'For companies',biz_h:'Pay your whole team at once',
 biz_p:'For labels, production companies, agencies and managers who pay dozens of people every month',
 biz_1:'Batch payments',biz_1p:'One or thousands, in a single step',
 biz_2:'Real cost per project',biz_2p:'Every payment lands in its project',
-biz_3:'Full control',biz_3p:'Approvals and a trail for every payment',
+biz_3:'Full control',biz_3p:'Approvals, a trail for every payment, and Royi flagging stuck payouts or splits paid wrong',
 biz_tabs:[['business','Overview'],['payouts','Batch payments'],['projects','Projects'],['royalties','Royalties'],['reports','Metrics']],
 
 br_k:'Brand',br_h:'A bank that looks like its audience',
@@ -1014,7 +1065,7 @@ plans:[['Free','$0','','For those who want to get paid',['Send and get paid','1 
 
 gt_k:'How we grow',gt_h:'We come in through the payer. We grow through the payee',
 gt_1l:'Phase 1',gt_1:'Companies that pay many creatives',gt_1p:'Labels, production companies, agencies and managers. One client brings dozens or hundreds of people',
-gt_2l:'Phase 2',gt_2:'Every payout opens an account',gt_2p:'Whoever gets paid receives the money in Royi and keeps an active account, at no acquisition cost',
+gt_2l:'Phase 2',gt_2:'Every payout opens an account',gt_2p:'Whoever gets paid receives the money in Royi and keeps an active account, at no acquisition cost. And every payment adds to their record',
 gt_3l:'Phase 3',gt_3:'Creatives pay each other',gt_3p:'Producers, musicians and engineers hire and pay each other inside Royi. The network grows on its own',
 gt_lg1:'Company',gt_lg2:'Payee',gt_lg3:'Creative to creative',
 gt_c1:'Industry professionals in our database, Grammy winners among them',
@@ -1024,19 +1075,26 @@ gt_c4b:'Integrations',gt_c4:'Distributors and societies as a channel to their me
 
 mo_k:'Why us',mo_h:'Competitive edge',
 mo_p:'There is no platform like this for the creative industry, built by people who know how it works from the inside',
-moat:[['01','Built for the industry','Splits, royalties and projects out of the box, not adapted'],['02','Industry knowledge','Years working with artists, labels and production companies'],['03','35,000+ professionals','Direct access to the network from day one'],['04','The more it’s used, the more it’s worth','Splits, history and reputation stay in Royi']],
+moat:[['01','Built for the industry','Splits, royalties and projects out of the box, not adapted'],['02','Industry knowledge','Years working with artists, labels and production companies'],['03','35,000+ professionals','Direct access to the network from day one'],['04','A record that only exists here','Verified income, invoices and reputation stay in Royi']],
 
 hz_k:'Beyond music',hz_h1:'We start with music',hz_h2:'Because it’s the hardest',
 hz_p:'If it works for a song’s splits, it works for any creative industry',
 hz_traits:['Teams that change with every project','Collaborators in several countries','Irregular income'],
 hz_r:['Music','Film and video','Advertising and photography','Fashion and design','Events and creators'],
 
+vr_k:'Verified record',vr_h:'Every payment builds a record',
+vr_p:'What a creative can’t prove today, Royi certifies: what they were paid, by whom and how',
+vr_1:'Facts, not scores',vr_1p:'Royi certifies real payments. It doesn’t score anyone or promise future income',
+vr_2:'Checked in seconds',vr_2p:'A link or a QR shows Royi’s own copy. An edited document doesn’t pass',
+vr_3:'The creative decides',vr_3p:'Dates, detail and who sees it, with links that expire',
+vr_c:['Verified record','Identity verified','Months with income','With an invoice','How it was verified','Paid on Royi','Societies and labels','Transfers','Authentic · issued by Royi','Shared with a financier · expires in 30 days'],
+
 rm_k:'Roadmap',rm_h:'Where we start and where we’re going',rm_here:'We are here',
 rm:[['Small companies','Independent labels, production companies and managers. We refine the product with real use'],
 ['One large company','A first large client that validates the product and multiplies volume'],
 ['Royi card','Get paid and pay at the supermarket straight away. Royi becomes the everyday account'],
 ['The industry’s preferred payment','Connected to the big companies, Royi brings all of a creative’s income together'],
-['Financial products','With a real payment history, products designed for irregular income']],
+['Financial products','Advances and loans on each creative’s verified record, with financial partners']],
 
 end_k:'What’s next',end_h1:'It works',end_h2:'Now it has to be seen',
 end_p:'The product is built and the infrastructure is ready. The next step is putting Royi in every label, production company and studio',
@@ -1097,7 +1155,7 @@ function tidy(){const st=document.getElementById('stage');
 function paint(){try{paint0()}catch(e){console.error(e)}}
 function paint0(){document.documentElement.lang=L;document.querySelectorAll('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(typeof v==='string')el.innerHTML=v});
   document.getElementById('langBtn').textContent=L==='es'?'EN':'ES';document.getElementById('hint').textContent=t('hint');
-  buildSum();buildMaze();buildSong();buildHit();buildTour();buildBiz();buildLanes();buildNet();buildMatrix();buildRev();buildPlans();buildMoat();buildRings();buildRoad();buildEnd();
+  buildSum();buildMaze();buildSong();buildHit();buildTour();buildBiz();buildLanes();buildNet();buildMatrix();buildRev();buildPlans();buildMoat();buildCert();buildRings();buildRoad();buildEnd();
   try{tidy()}catch(e){};document.title=L==='es'?'Royi · El banco de la industria creativa':'Royi · The bank of the creative industry';buildIndex()}
 
 /* chrome per slide */
@@ -1204,6 +1262,7 @@ function buildRev(){document.getElementById('rev').innerHTML=t('rev').map((r,i)=
 function buildPlans(){document.getElementById('plans').innerHTML=t('plans').map((p,i)=>`<div class="plan r${p[5]?' pro':''}" style="--d:${.4+i*.1}">${p[5]?`<span class="bd">${t('pl_bd')}</span>`:''}<div class="nm">${p[0]}</div><div class="pr">${p[1]}<small>${p[2]}</small></div><div class="for">${p[3]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}
 
 /* moat */
+function buildCert(){const c=t('vr_c');document.getElementById('cert').innerHTML=`<div class="c-ok"><i>✓</i>${c[8]}</div><div class="c-who"><div><b>Victor Reyes</b><span>${c[1]}</span></div><em>Royi #0042</em></div><div class="c-row"><div><small>${c[2]}</small><strong>12 / 12</strong></div><div><small>${c[3]}</small><strong>9 / 10</strong></div></div><h4>${c[4]}</h4><div class="c-bar"><i style="flex:5;background:#FF6A2B"></i><i style="flex:3;background:#8C5BD6"></i><i style="flex:1.2;background:#C9B9A6"></i></div><div class="c-lg"><span style="--c:#FF6A2B">${c[5]}</span><span style="--c:#8C5BD6">${c[6]}</span><span style="--c:#C9B9A6">${c[7]}</span></div><div class="c-ft">${c[9]}</div>`}
 function buildMoat(){document.getElementById('moat').innerHTML=t('moat').map((m,i)=>`<div class="r" style="--d:${.35+i*.1}"><span class="ic">${m[0]}</span><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('')}
 
 /* rings + next */
