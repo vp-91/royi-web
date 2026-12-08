@@ -1287,12 +1287,12 @@ function buildCert(){const c=t('vr_c');document.getElementById('cert').innerHTML
 function buildMoat(){document.getElementById('moat').innerHTML=t('moat').map((m,i)=>`<div class="r" style="--d:${.35+i*.1}"><span class="ic">${m[0]}</span><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('')}
 
 /* rings + next */
-function buildRings(){const R=[150,290,430,570,710];document.getElementById('rings').innerHTML=t('hz_r').map((n,i)=>`<div class="rg c${i}" style="width:${R[i]}px;height:${R[i]}px;--d:${.3+i*.15};--a:${-[0,300,40,140,225][i]/360*90}s"><span>${n}</span></div>`).join('');
+function buildRings(){const R=[150,290,430,570,710];document.getElementById('rings').innerHTML=t('hz_r').map((n,i)=>`<div class="rg c${i}" style="width:${R[i]}px;height:${R[i]}px;--d:${.3+i*.15}"><span>${n}</span></div>`).join('');
   document.getElementById('hzTraits').innerHTML=t('hz_traits').map((x,i)=>`<div class="r" style="--d:${.5+i*.1}"><i>✓</i>${x}</div>`).join('')}
 function lightRoad(el){document.querySelectorAll('#road .st5').forEach(x=>x.classList.toggle('lit',x===el&&!el.classList.contains('lit')))}
 function buildRoad(){document.getElementById('roadSteps').innerHTML=t('rm').map((r,i)=>`<div class="st5 r${i===0?' now':''}" role="button" tabindex="0" style="--d:${.5+i*.18}"><div class="dot"></div>${i===0?`<span class="here">${t('rm_here')}</span>`:''}<div class="cd"><div class="n">0${i+1}</div><h3>${r[0]}</h3><p>${r[1]}</p></div></div>`).join('')}
   document.querySelectorAll('#road .st5').forEach(el=>{el.onclick=e=>{e.stopPropagation();lightRoad(el)};el.onkeydown=e=>{if(e.key==='Enter'){e.stopPropagation();lightRoad(el)}}})
-const sty=document.createElement('style');sty.textContent='@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}} #rings .rg:not(.c0){animation:spin 90s linear infinite;animation-delay:var(--a)} #rings .rg:not(.c0) span{animation:spin 90s linear infinite reverse;animation-delay:var(--a)}';document.head.appendChild(sty);
+const sty=document.createElement('style');sty.textContent='@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}} #rings.spin .rg:not(.c0){animation:spin 150s linear -135.4s infinite} #rings.spin .rg:not(.c0) span{animation:spin 150s linear -135.4s infinite reverse}';document.head.appendChild(sty);
 function buildEnd(){document.getElementById('endChk').innerHTML=t('end_chk').map(x=>`<span>${x}</span>`).join('')}
 
 /* experience: real app */
@@ -1324,6 +1324,7 @@ function enterHooks(s){const id=s.id;
   if(id==='s-cover'||id==='s-brand'){const m=s.querySelector(id==='s-cover'?'.mk':'#build');m.classList.remove('draw','fill','play');void m.offsetWidth;m.classList.add('draw');
     setTimeout(()=>m.classList.add('fill'),id==='s-cover'?1500:2100);setTimeout(()=>m.classList.add('play'),id==='s-cover'?2300:2900)}
   if(id==='s-rails'){s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
+  if(id==='s-hz'){const rg=document.getElementById('rings');rg.classList.remove('spin');void rg.offsetWidth;rg.classList.add('spin')}
   if(id==='s-maze')runMaze();if(id==='s-conn')runNet();if(id==='s-gtm')runGrow();if(nearExp(idx)&&!appOn)loadApp()}
 let goT=null,goEnd=null;
 function go(n,dir,force){if(force&&busy&&goEnd){clearTimeout(goT);goEnd()}if(n<0||n>=slides.length||n===idx||busy)return;busy=true;const a=slides[idx],b=slides[n];
