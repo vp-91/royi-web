@@ -330,8 +330,8 @@ html[lang=en] #s-cover h1{font-size:128px}
 #s-exp h2{font-size:76px}
 #s-exp .pts{margin-top:30px}
 #expPhone{left:980px;top:96px}
-#expPhone .scr{background:#0B080F}
-#expPhone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(.8564)}
+#expPhone .scr{background:#F6F1EA;isolation:isolate;transform:translateZ(0)}
+#expPhone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(.8564);border-radius:55px;overflow:hidden;background:#F6F1EA}
 #s-exp .again{position:absolute;left:1360px;top:790px}
 
 /* 11 rails */
@@ -372,8 +372,8 @@ html[lang=en] #s-cover h1{font-size:128px}
 #net.goal .teamlbl{left:auto;right:0;text-align:right}
 #net .hub{transition:left .7s var(--out)}
 #net.goal .hub{left:330px}
-#netMode{position:absolute;left:1160px;top:140px}
-#s-conn .netgoal{position:absolute;left:1000px;right:72px;bottom:60px;margin:0;font-size:17px;line-height:1.45;color:var(--mute);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+#netMode{position:absolute;left:1010px;top:116px;z-index:3}
+#s-conn .netgoal{position:absolute;left:700px;width:640px;bottom:52px;margin:0;font-size:17px;line-height:1.45;color:var(--mute);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
 #s-conn .netgoal.show{opacity:1;transform:none}
 
 /* 13 competition */
@@ -873,7 +873,7 @@ ml_p:'Cada ingreso se divide entre artistas, productores, músicos y técnicos, 
 ml_1:'Pagar a Latinoamérica es lento, caro y a veces imposible',
 ml_2:'Cada reparto se calcula y se paga persona a persona',
 ml_3:'El creativo no sabe cuándo ni cuánto va a cobrar',
-song_btn:'Repartir con Royi',song_btn2:'Ver el caos',song_in:'Ingreso',song_src:'Royalties del trimestre',song_split:'100 % repartido y pagado',
+song_btn:'Repartir con Royi',song_btn2:'Ver situación actual',song_in:'Ingreso',song_src:'Royalties del trimestre',song_split:'100 % repartido y pagado',
 song_tags:['Excel v7_final','¿Cuánto era?','PayPal','Transferencia','Wire de 4 días','Efectivo','“Ya te pago”','Comisión del 6 %'],
 
 hit_k:'De dónde venimos',hit_h:'Lo que aprendimos con The Hit',
@@ -911,7 +911,7 @@ ex_k:'La experiencia',ex_h1:'Cada pago',ex_h2:'Se vive como un logro',
 ex_p:'Mantén pulsado y desliza para enviar. Es la app real: pruébala',
 ex_1:'Retención',ex_1p:'Un pago que se celebra se recuerda',
 ex_2:'Trademark',ex_2p:'«Royi me!» · «Te mando un Royi»: el pago se convierte en un gesto propio',
-ex_3:'Progreso',ex_3p:'Cada pago verificado sube tu nivel y desbloquea nuevas prendas para tu Royi',
+ex_3:'Progreso',ex_3p:'Cuantos más pagos verificados, más puedes personalizar tu Royi',
 ex_again:'Repetir',
 
 rl_k:'Infraestructura',rl_h:'Conectamos Latinoamérica con Estados Unidos y Europa',
@@ -925,7 +925,7 @@ cn_1:'Cobro',cn_1p:'La distribuidora o la sociedad paga, como siempre',
 cn_2:'Conexión',cn_2p:'Royi recibe la liquidación, de forma automática o con un archivo',
 cn_3:'Reparto',cn_3p:'Cada persona cobra su parte en segundos',
 cn_nodes:[['Distribuidoras','Streaming y tiendas'],['Sociedades de gestión','Derechos de autor'],['Sellos','Másters'],['Editoriales','Edición']],
-cn_now:'Hoy',cn_goal:'Objetivo',cn_team_goal:'Artista, sello y equipo',cn_goal_p:'Objetivo: conectados directamente con distribuidoras y sociedades. Royi recibe el dinero en origen y lo reparte a todos, artista incluido',cn_holder:'Artista o sello',cn_holder2:'Recibe el pago',cn_team:'Equipo',
+cn_now:'Hoy',cn_goal:'Objetivo',cn_team_goal:'Independiente y su equipo',cn_goal_p:'Objetivo: conectar Royi directamente con distribuidoras y sociedades. El artista independiente cobra en origen y reparte al momento. Sellos y titulares de derechos siguen cobrando lo suyo, ahora a través de Royi',cn_holder:'Artista o sello',cn_holder2:'Recibe el pago',cn_team:'Equipo',
 
 cm_k:'Competencia',cm_h1:'Otros pagan o reparten',cm_h2:'Royi hace las dos cosas',
 cm_rows:['Reparto por porcentajes','Obras con sus participantes','Gasto por proyecto','Pagos masivos'],
@@ -1010,7 +1010,7 @@ ml_p:'Every payment is divided between artists, producers, musicians and enginee
 ml_1:'Paying Latin America is slow, expensive and sometimes impossible',
 ml_2:'Every split is worked out and paid person by person',
 ml_3:'Creatives never know when or how much they’ll get paid',
-song_btn:'Split it with Royi',song_btn2:'Show the mess',song_in:'Income',song_src:'Quarterly royalties',song_split:'100% split and paid',
+song_btn:'Split it with Royi',song_btn2:'See how it is today',song_in:'Income',song_src:'Quarterly royalties',song_split:'100% split and paid',
 song_tags:['Excel v7_final','How much was it?','PayPal','Bank transfer','4-day wire','Cash','“I’ll pay you”','6% fee'],
 
 hit_k:'Where we come from',hit_h:'What we learned with The Hit',
@@ -1048,7 +1048,7 @@ ex_k:'The experience',ex_h1:'Every payment',ex_h2:'Feels like a win',
 ex_p:'Press, hold and swipe up to send. This is the real app: try it',
 ex_1:'Retention',ex_1p:'A payment you celebrate is one you remember',
 ex_2:'Trademark',ex_2p:'“Royi me!” · “I’ll send you a Royi”: paying becomes a gesture of its own',
-ex_3:'Progress',ex_3p:'Every verified payment raises your level and unlocks new looks for your Royi',
+ex_3:'Progress',ex_3p:'The more verified payments, the more you can customise your Royi',
 ex_again:'Again',
 
 rl_k:'Infrastructure',rl_h:'We connect Latin America with the US and Europe',
@@ -1062,7 +1062,7 @@ cn_1:'Payment',cn_1p:'The distributor or society pays, as always',
 cn_2:'Connection',cn_2p:'Royi receives the statement, automatically or as a file',
 cn_3:'Split',cn_3p:'Everyone gets their share in seconds',
 cn_nodes:[['Distributors','Streaming and stores'],['Collecting societies','Authors’ rights'],['Labels','Masters'],['Publishers','Publishing']],
-cn_now:'Today',cn_goal:'Goal',cn_team_goal:'Artist, label and team',cn_goal_p:'Goal: connected directly to distributors and societies. Royi receives the money at the source and splits it to everyone, artist included',cn_holder:'Artist or label',cn_holder2:'Receives the payment',cn_team:'Team',
+cn_now:'Today',cn_goal:'Goal',cn_team_goal:'Independent artist and team',cn_goal_p:'Goal: Royi connected directly to distributors and societies. The independent artist gets paid at the source and splits it instantly. Labels and rights holders still collect their share, now through Royi',cn_holder:'Artist or label',cn_holder2:'Receives the payment',cn_team:'Team',
 
 cm_k:'Competition',cm_h1:'Others pay or split',cm_h2:'Royi does both',
 cm_rows:['Percentage splits','Works with their contributors','Spend by project','Mass payouts'],
@@ -1297,8 +1297,9 @@ function buildEnd(){document.getElementById('endChk').innerHTML=t('end_chk').map
 /* experience: real app */
 const appFrame=document.getElementById('appFrame');
 appFrame.addEventListener('load',()=>{try{appFrame.contentWindow.addEventListener('keydown',e=>{if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}})}catch(e){}});
-function loadApp(){try{localStorage.setItem('royi.sounds','off')}catch(e){};appFrame.src='app/index.html?demo=send&r='+Date.now()+'#/'}
-function unloadApp(){appFrame.src='about:blank'}
+let appOn=false;function loadApp(){appOn=true;try{localStorage.setItem('royi.sounds','off');localStorage.setItem('royi.theme','light')}catch(e){};appFrame.src='app/index.html?demo=send&r='+Date.now()+'#/'}
+function unloadApp(){if(!appOn)return;appOn=false;appFrame.src='about:blank'}
+const nearExp=i=>{const e=slides.findIndex(x=>x.id==='s-exp');return i===e||i===e-1};
 document.getElementById('againBtn').onclick=loadApp;
 
 /* growth canvas */
@@ -1320,10 +1321,11 @@ function enterHooks(s){const id=s.id;
   if(id==='s-cover'||id==='s-brand'){const m=s.querySelector(id==='s-cover'?'.mk':'#build');m.classList.remove('draw','fill','play');void m.offsetWidth;m.classList.add('draw');
     setTimeout(()=>m.classList.add('fill'),id==='s-cover'?1500:2100);setTimeout(()=>m.classList.add('play'),id==='s-cover'?2300:2900)}
   if(id==='s-rails'){s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
-  if(id==='s-maze')runMaze();if(id==='s-conn')runNet();if(id==='s-gtm')runGrow();if(id==='s-exp')setTimeout(()=>{if(slides[idx].id==='s-exp')loadApp()},500)}
+  if(id==='s-maze')runMaze();if(id==='s-conn')runNet();if(id==='s-gtm')runGrow();if(nearExp(idx)&&!appOn)loadApp()}
 let goT=null,goEnd=null;
 function go(n,dir,force){if(force&&busy&&goEnd){clearTimeout(goT);goEnd()}if(n<0||n>=slides.length||n===idx||busy)return;busy=true;const a=slides[idx],b=slides[n];
-  if(a.id==='s-exp'){unloadApp();try{window.focus()}catch(e){}}
+  if(a.id==='s-exp')try{window.focus()}catch(e){}
+  if(!nearExp(n))unloadApp();
   a.classList.remove('on');a.classList.add('out');b.classList.add('in');if(dir<0)b.classList.add('back');
   idx=n;enterHooks(b);updateChrome();
   goEnd=()=>{a.classList.remove('out');b.classList.remove('in','back');b.classList.add('on');busy=false;goEnd=null};goT=setTimeout(goEnd,900);
